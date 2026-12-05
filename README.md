@@ -1,6 +1,6 @@
 # Ecovium – AI Engineer Technical Assignment
 
-**Stand: 05.12.2026 · Feature A ausgewählt · Daten, Sicherheit und Kosten gemeinsam besprochen, Details offen · Evaluation und Teamplanung auszuarbeiten · keine Abgabe.** Die Arbeitsdateien sind die gemeinsame Wissensbasis. Die Originalaufgabe ist die verbindliche Quelle. Die 240 Minuten sind ein empfohlenes Budget; der tatsächliche Verbrauch ist noch nicht bekannt.
+**Stand: 05.12.2026 · Feature A ausgewählt · Daten, Sicherheit und Kosten gemeinsam besprochen, Details offen · Evaluation als Testspezifikation dokumentiert · Teamplanung auszuarbeiten · keine Abgabe.** Die Arbeitsdateien sind die gemeinsame Wissensbasis. Die Originalaufgabe ist die verbindliche Quelle. Die 240 Minuten sind ein empfohlenes Budget; der tatsächliche Verbrauch ist noch nicht bekannt.
 
 ## Einstieg und Dateilandkarte
 - [Aufgabenstellung und PDF](00-project/assignment.md) · [Kontext](00-project/context.md) · [Plan und Zeit](00-project/plan.md)
@@ -17,7 +17,7 @@ Für das Assignment dürfen wir plausible Annahmen ausdrücklich festlegen und f
 
 ## Nächste Schritte
 1. Verbleibende wesentliche Fragen zu Quellen, Prompt Injection, Budgetdurchsetzung und Fehlerfällen aus den [offenen Annahmen](00-project/assumptions-and-open-questions.md) gemeinsam klären; Erkennung manipulierter Inhalte bleibt nur angedacht.
-2. Evaluation gegen die regelbasierte Baseline gemeinsam ausarbeiten: konkrete Fälle, Metriken und Regressionen vor und nach Release.
+2. [Evaluation](02-design/05-how-you-would-know-it-works.md) dokumentiert: Dreiervergleich, [acht synthetische Testspezifikationen](02-design/evaluation-case-specifications.md), separate Schutzprüfungen und illustrative Zeit-/Kostenannahmen. Keine Tests ausgeführt.
 3. Drei-Personen-Team, Reihenfolge, Zwei-Wochen-Demo und Prüfung von AI-Coding-Beiträgen gemeinsam planen; bewusste Auslassungen und nächsten Ausbau wählen.
 4. Tatsächliche Prompts und einen echten Fehler samt Umgang und gegebenenfalls echte Ablehnung aus dem Arbeitsprotokoll auswählen; nichts erfinden.
 5. Erst nach gemeinsamer Ausarbeitung die englische Abgabe aus der Wissensbasis erstellen und acht Originalüberschriften, fünf Seiten plus Diagramme und 15-Minuten-Walkthrough prüfen.

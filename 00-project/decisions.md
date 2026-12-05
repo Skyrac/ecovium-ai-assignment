@@ -60,4 +60,9 @@
 
 ## D11 - Vergleich für die Evaluation
 - Entscheidung vom 05.12.2026: Der Nutzer wählt Variante 2: drei Ansätze auf denselben synthetischen Fällen vergleichen: feste Reihenfolge mit deterministischen Regeln, feste Reihenfolge mit KI-Auswertung und adaptive Quellenauswahl mit KI-Auswertung. Gleicher erlaubter Quellenumfang und gleichartige menschliche Prüfung; tatsächlich abgerufene Quellen können unterschiedlich sein.
-- Zweck: Der Vergleich der Gesamtlösungen und der zusätzliche Beitrag adaptiver Quellenauswahl lassen sich getrennt betrachten. Die zusätzliche Variante erhöht den Bewertungsaufwand; Anzahl und Zusammensetzung der Fälle sowie die Bewertung bleiben offen.
+- Zweck: Der Vergleich der Gesamtlösungen und der zusätzliche Beitrag adaptiver Quellenauswahl lassen sich getrennt betrachten. Die zusätzliche Variante erhöht den Bewertungsaufwand. Zum später bestätigten Umfang und Entscheidungskriterium siehe D12.
+
+## D12 – Evaluationsumfang und Entscheidungskriterium
+- Bestätigt am 05.12.2026: Acht synthetische Fachfälle sowie separate Schutztests. Für die Abgabe nur Testspezifikationen; keine Ausführung, kein Prototyp, keine gemessenen Ergebnisse. Zeit und Kosten werden ausdrücklich als Annahmen modelliert.
+- Die adaptive Variante (C) muss gegenüber fester Quellenreihenfolge mit KI (B) bei fachlich belegter Ergebnisqualität oder aktiver Prüf- und Nacharbeit einen klaren Vorteil zeigen, ohne den anderen Maßstab zu verschlechtern. Kritische Fehler schließen C aus; Mehrkosten und Laufzeit müssen vertretbar sein. Bei unklarem Vorteil zunächst die einfachere Variante bevorzugen und vor einer Umsetzung erneut prüfen, wie der notwendige agentische Anteil begründet werden kann.
+- Keine numerischen Release-Schwellen entschieden. Details: [Evaluation](../02-design/05-how-you-would-know-it-works.md), [Testspezifikationen](../02-design/evaluation-case-specifications.md) und [Annahmen](assumptions-and-open-questions.md#evaluationsannahmen-zeit-und-kosten-nur-rechenbeispiel).

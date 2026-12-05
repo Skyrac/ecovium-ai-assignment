@@ -328,3 +328,12 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 
 - Menschliche Vorgabe: Sam soll die bestehende GitHub-Verbindung des Kontos Skyrac nutzen.
 - AI-Beitrag: Öffentliches Repository `Skyrac/ecovium-ai-assignment` erstellt und Projektstand hochgeladen. Die bestehende GitHub-App-Verbindung zu Skyrac umfasst das Repository; ein Schreibtest über die verbundene GitHub-App mit anschließend entferntem Testbranch war erfolgreich. Der Firmen-PC war für Sam bereits als zugelassen markiert. Eine auf den Projektordner begrenzte lokale Codex-Konfiguration wurde ergänzt; lokaler Lese-/Schreibtest über einen separaten Codex-App-Server war erfolgreich. Ein tatsächlicher Zugriff durch Sam sowie die Behebung des früheren Fehlers sind damit noch nicht bestätigt.
+
+## 032 – Evaluationsumfang, Bewertungsmaßstab und Papiervergleich (05.12.2026)
+- Tool: ChatGPT/Dot (Sam). Zweck: gemeinsam Evaluationsumfang und Entscheidungsregel abgrenzen und die bestätigten Ergebnisse in die Projektdateien übernehmen. Zwei Worker erarbeiteten getrennt eine Testfallmatrix samt Bewertung sowie das Zeit- und Kostenmodell.
+- Tatsächliche Nutzeranweisung (wortgetreu):
+
+> Die Fälle sollen nur als Test dienen, nicht aktiv ausgeführt werden. Wir treffen Annahmen wie lange ein Disponent benötigt und wie lange der Agent brauchen würde inkl. Kosten für beide Vorgänge usw.
+
+- Was nicht passte und korrigiert wurde: Die Assistenz schlug zwei Probeläufe und eine Zeitschwelle vor. Der Nutzer stellte klar, dass die Fälle für das Assignment nicht aktiv ausgeführt werden. Die Überarbeitung entfernte Probeläufe und gemessene Schwellen aus dem Umfang der Abgabe, führte die Fälle als Spezifikationen und machte das Kostenbeispiel ausdrücklich hypothetisch.
+- Menschliche Entscheidung: acht Fachfälle plus separate Schutztests; Vorteil bei einem der beiden Maßstäbe Qualität und Prüfaufwand ohne Nachteil beim anderen. Es wurden weder Tests durchgeführt noch Werte gemessen.

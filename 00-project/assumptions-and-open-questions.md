@@ -7,7 +7,7 @@ Unklarheiten dürfen für das Assignment durch plausible, explizite Annahmen auf
 | Gibt es ein wiederkehrendes, teures operatives Problem bei A oder B? | unvalidiert; öffentlicher Prozesskontext recherchiert | keine Kundennachfrage behaupten; bei Gelegenheit mit Nutzern validieren |
 | Welche Rolle startet die Untersuchung und was tut sie heute? | Disposition und manueller Ablauf für A als Hypothese skizziert | mit Fachwissen oder geeigneten Fällen plausibilisieren |
 | Sind Status, Zeitangaben, Dokumente, Berechtigungen und Herkunft abrufbar? | unvalidiert | minimal notwendige Daten und realistische Verträge als Annahmen formulieren |
-| Wo übertrifft adaptive Suche feste Regeln? | sechs synthetische Soll-Vergleiche, nicht getestet | bei gewähltem Feature dieselben Fälle empirisch bewerten |
+| Wo übertrifft adaptive Suche feste Regeln oder eine feste Quellenreihenfolge mit KI? | acht synthetische Evaluationsspezifikationen, nicht ausgeführt | bei späterer Implementierung gemäß [Kapitel 5](../02-design/05-how-you-would-know-it-works.md) prüfen; für die Abgabe nur Annahmen |
 | Welche Daten müssen intern bleiben, welche vom Modell verarbeitet werden? | Nutzer nimmt für das Szenario ein DSGVO-konformes Modell ohne Datenspeicherung und Training auf den übermittelten Daten an; feste Auswahl für Termine, Status und verknüpfte Mitteilungen bestätigt; Freitexte zunächst nicht eingegrenzt | Umgang mit unnötigen Angaben im vollständigen Freitext und intern verbleibende Daten gemeinsam klären; keine reale Plattform- oder Anbieterfähigkeit behaupten |
 | Welche Fälle erfordern Abbruch oder menschliche Eskalation? | Nutzer tendiert bei unzureichender Evidenz zu manueller Klärung als Empfehlung und geht davon aus, dass der Agent fehlende Informationen zunächst nicht selbst anfordert | Kriterien für unzureichende Evidenz, weitere Fehlerfälle und konkrete Tests gemeinsam ausarbeiten |
 | Sind Zeit-, Tool- und Ausgabenlimits technisch zuverlässig durchsetzbar? | Nutzer bestätigt Kosten inklusive Ausnahmen, Modell- und Quellenaufrufe sowie aktive Laufzeit; Grenzwerte konfigurierbar, Änderungen gelten erst bei einem neuen Durchlauf; Wartezeit auf Freigabe separat | Messdefinitionen, technische Durchsetzung, Freigabeberechtigung und Gateway-Fähigkeiten gemeinsam klären |
@@ -21,3 +21,17 @@ Unklarheiten dürfen für das Assignment durch plausible, explizite Annahmen auf
 | Was wird für Logging und Tracing aufbewahrt? | Nutzer schließt sensible Daten im Log aus; als bestätigte Szenarioannahme sind freigegebene Quellen bereits versioniert abrufbar und der Verweis bezeichnet die verwendete Version | sonstige Metadaten, Zugriff und Speicherfrist gemeinsam klären; keine sensiblen Inhalts-Snapshots im Log; Annahme nicht als ecovium-Tatsache darstellen |
 | Was passiert, wenn an einer Grenze kein neuer Zwischenstand erzeugt werden kann? | Nutzer bestätigt: letzten verfügbaren Zwischenstand anzeigen; falls keiner vorhanden ist, ausdrücklich darauf hinweisen | technische Verfügbarkeit des Zwischenstands sowie Umgang mit Timeout und nicht ausreichendem Budget für Ergebnisgenerierung klären |
 | Wie werden Quellenausfälle und manuelle Ergänzungen behandelt? | begrenzte Wiederholungen; bei Blockierung Disposition informieren; manuelle Ergänzung mit Herkunft und Zeitpunkt in der Session, nicht dauerhaft gespeichert oder versioniert, bei Verlust erneute Eingabe möglich; Verwendung ohne sensible Inhalte im Log erwähnt | Retry-Zahl und Abstände, Blockierung, Berechtigung und Session-Umsetzung gemeinsam klären; Inhalt ist später aus dem Log nicht rekonstruierbar |
+
+## Evaluationsannahmen: Zeit und Kosten (nur Rechenbeispiel)
+
+Aktive Dispositionszeit umfasst Prüfung, Korrektur und manuelle Nachrecherche. Systemlaufzeit separat messen; sie zählt nur zur blockierenden Dauer, wenn nachfolgende Arbeit davon abhängt. Freigabewartezeit und externe Antworten separat ausweisen. Inkrementelle technische Kosten umfassen Quellenabrufe, Compute sowie Modellaufrufe für Planung und Auswertung einschließlich Wiederholungen. Im Beispiel bleiben Entwicklung und gemeinsame Plattformkosten außen vor.
+
+Annahme: 45 €/Stunde bzw. 0,75 €/Minute für die Disposition, keine ecovium- oder Anbieterpreise.
+
+| Variante | Aktive Dispositionszeit | Systemlaufzeit | Technische Kosten | Arbeitszeit + technische Kosten |
+|---|---:|---:|---:|---:|
+| A: feste Regeln | 4 min | 2 s | 0,01 € | 3,01 € |
+| B: feste Reihenfolge + KI | 3 min | 8 s | 0,03 € | 2,28 € |
+| C: adaptive Reihenfolge + KI | 2 min | 12 s | 0,05 € | 1,55 € |
+
+Wenn C bei gleicher Qualität tatsächlich eine Minute spart, wäre C gegenüber B rechnerisch 0,73 € pro Fall günstiger. Ohne Zeitgewinn wäre C 0,02 € teurer und systemseitig vier Sekunden langsamer; dann müsste ein nachgewiesener Qualitätsgewinn die Mehrkosten und die Laufzeit rechtfertigen. Für einfache Fälle mit ausreichender Primärevidenz zunächst keinen Zeitgewinn durch C annehmen. Die acht Fälle sind nicht repräsentativ; aus den angenommenen Werten keine Produktionsersparnis extrapolieren. Arbeitszeiten, Kosten und akzeptable Latenz später validieren.
