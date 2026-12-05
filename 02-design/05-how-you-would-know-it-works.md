@@ -9,3 +9,5 @@
 **After release.** Combine a small authorised sample with dispatcher feedback and operational data. Track grounding errors, appropriate manual referrals, active dispatcher time, system latency and cost per case. Regression examples: late scans create more false delay claims, missing evidence triggers fewer appropriate manual referrals, or cost rises without a quality gain. Include conflicts, limits and outages in reviews. Session-only evidence may no longer be available; do not retain sensitive payloads just to reconstruct it.
 
 **Review example.** The next source can depend on the *content* of an earlier note: a direct carrier answer may suffice, while a carrier reply that points to a dispatcher phone confirmation can make the linked note the next useful read. This is a hypothetical illustration, not an observed advantage or an extra test run. A credible fixed policy with declared stopping remains the comparison.
+
+The [effort and cost figure](../03-delivery/figures/pickup-effort-and-cost.svg) compares all three variants using the same illustrative assumptions. The sensitivity compares B and C at equal quality; runtime and human effort are not interchangeable.
