@@ -319,3 +319,12 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 
 - Menschlicher Auftrag: öffentliches Repository sowie schreibenden Zugriff für Sam und Zugriff auf Codex und den Projektordner einrichten.
 - AI-Beitrag: Veröffentlichungsumfang und bestehende Zugänge geprüft; der Einrichtungsstatus muss anhand tatsächlich verifizierter Ergebnisse angegeben werden.
+
+## 031 – GitHub-Verbindung und lokaler Codex-Test (05.12.2026)
+- Tool: Codex in Work; GitHub-Verbindung und lokale Codex-Konfiguration. Zweck: die angefragte Zusammenarbeit über GitHub und den Firmen-PC einrichten und prüfen.
+- Tatsächliche Nutzerantwort (wortgetreu):
+
+> Er hat bisher noch keine Verbindung, diese musst du für ihn einrichten basierend auf der bestehenden Verbindung (Skyrac)
+
+- Menschliche Vorgabe: Sam soll die bestehende GitHub-Verbindung des Kontos Skyrac nutzen.
+- AI-Beitrag: Öffentliches Repository `Skyrac/ecovium-ai-assignment` erstellt und Projektstand hochgeladen. Die bestehende GitHub-App-Verbindung zu Skyrac umfasst das Repository; ein Schreibtest über die verbundene GitHub-App mit anschließend entferntem Testbranch war erfolgreich. Der Firmen-PC war für Sam bereits als zugelassen markiert. Eine auf den Projektordner begrenzte lokale Codex-Konfiguration wurde ergänzt; lokaler Lese-/Schreibtest über einen separaten Codex-App-Server war erfolgreich. Ein tatsächlicher Zugriff durch Sam sowie die Behebung des früheren Fehlers sind damit noch nicht bestätigt.
