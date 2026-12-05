@@ -66,3 +66,8 @@
 - Bestätigt am 05.12.2026: Acht synthetische Fachfälle sowie separate Schutztests. Für die Abgabe nur Testspezifikationen; keine Ausführung, kein Prototyp, keine gemessenen Ergebnisse. Zeit und Kosten werden ausdrücklich als Annahmen modelliert.
 - Die adaptive Variante (C) muss gegenüber fester Quellenreihenfolge mit KI (B) bei fachlich belegter Ergebnisqualität oder aktiver Prüf- und Nacharbeit einen klaren Vorteil zeigen, ohne den anderen Maßstab zu verschlechtern. Kritische Fehler schließen C aus; Mehrkosten und Laufzeit müssen vertretbar sein. Bei unklarem Vorteil zunächst die einfachere Variante bevorzugen und vor einer Umsetzung erneut prüfen, wie der notwendige agentische Anteil begründet werden kann.
 - Keine numerischen Release-Schwellen entschieden. Details: [Evaluation](../02-design/05-how-you-would-know-it-works.md), [Testspezifikationen](../02-design/evaluation-case-specifications.md) und [Annahmen](assumptions-and-open-questions.md#evaluationsannahmen-zeit-und-kosten-nur-rechenbeispiel).
+
+## D13 – Daten- und Schutzgrenze für Version 1
+- Bestätigt am 05.12.2026: Neben den vereinbarten strukturierten Daten darf das Modell nur freigegebene, sendungsbezogene Textnotizen erhalten. Rohaufnahmen, Zugangsdaten, Berechtigungsinternals und fremde Datensätze bleiben außerhalb des Modellkontexts.
+- Quellentext ist Evidenz, keine Anweisung. Berechtigungen und Limits werden serverseitig durchgesetzt, auch wenn manipulative Inhalte nicht erkannt werden. Die Auswahl der optionalen Quellen bleibt adaptiv; der Agent kann daraus keine Rechte ableiten.
+- Offen bleiben Umsetzungsdetails wie die genaue Aufrufzulassung unter Kostengrenzen, Preisgrundlage, Abbruchmechanik und Ausnahmerollen. Keine Behauptung über produktive Gateway-Fähigkeiten.

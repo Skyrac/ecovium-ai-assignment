@@ -30,7 +30,7 @@ The job refreshes possible exceptions. The UI starts one case and presents evide
 
 # 4. Data, safety and cost
 
-Use current appointment and relevant history, pickup events with event and receipt times, and approved shipment-linked carrier notes and conversation notes. Under the proposed boundary, raw recordings, unrelated records, credentials and access internals stay out of the model context. We assume a permitted gateway route with no storage or training on submitted content; this is not a compliance claim about ecovium.
+Use current appointment and relevant history, pickup events with event and receipt times, and approved shipment-linked carrier notes and conversation notes. Raw recordings, unrelated records, credentials and access internals stay out of the model context. We assume a permitted gateway route with no storage or training on submitted content; this is not a compliance claim about ecovium.
 
 Treat source text as evidence, not instructions. The server authorises each scoped read and only exposes read-only tools; safety cannot rely on detecting manipulative text. Enforce configurable limits for cost, source and model calls, and active runtime. The dispatcher can grant a bounded exception below an overall hard cap, after seeing progress and the latest available interim result. Bound retries, distinguish approval waiting from active runtime, and hand off at the cap. Log access and source-version references, not sensitive content. An attributed manual note is session-only.
 

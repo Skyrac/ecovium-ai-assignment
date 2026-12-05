@@ -22,7 +22,7 @@
 
 ## Before handoff
 
-- Resolve or label the proposal for in-house/model boundaries, the demo and the second increment.
+- The v1 model-input and enforcement boundary is confirmed. Resolve or label the demo and second-increment proposals.
 - Verify eight exact headings, English prose and diagram rendering. Check at most five text pages plus diagrams in the selected export; the Markdown draft has not been paginated.
 - Keep the two original AI prompts and relevant conversations ready. Verify the recipient and review slot from the invitation; do not assume them from the document.
 - Do not send until Fabian reviews the exact document and authorises the send.

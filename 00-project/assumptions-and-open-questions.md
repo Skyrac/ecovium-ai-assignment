@@ -35,3 +35,5 @@ Annahme: 45 €/Stunde bzw. 0,75 €/Minute für die Disposition, keine ecovium-
 | C: adaptive Reihenfolge + KI | 2 min | 12 s | 0,05 € | 1,55 € |
 
 Wenn C bei gleicher Qualität tatsächlich eine Minute spart, wäre C gegenüber B rechnerisch 0,73 € pro Fall günstiger. Ohne Zeitgewinn wäre C 0,02 € teurer und systemseitig vier Sekunden langsamer; dann müsste ein nachgewiesener Qualitätsgewinn die Mehrkosten und die Laufzeit rechtfertigen. Für einfache Fälle mit ausreichender Primärevidenz zunächst keinen Zeitgewinn durch C annehmen. Die acht Fälle sind nicht repräsentativ; aus den angenommenen Werten keine Produktionsersparnis extrapolieren. Arbeitszeiten, Kosten und akzeptable Latenz später validieren.
+
+**Datenabgrenzung für Version 1:** [D13](decisions.md#d13--daten--und-schutzgrenze-für-version-1) schließt Rohaufnahmen, Zugangsdaten, Berechtigungsinternals und fremde Datensätze aus dem Modellkontext aus. Freigegebene, sendungsbezogene Textnotizen bleiben zulässig. Offen bleiben die Minimierung innerhalb zugelassener Texte und die konkreten Mechanismen zur Durchsetzung der Kostengrenze.

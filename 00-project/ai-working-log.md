@@ -342,3 +342,8 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 - Nutzerauftrag: „Lese den Arbeitsauftrag aus der pdf (Assignment). Und leite alle weiteren Schritte ein“
 - Tool: ChatGPT/Dot (Sam). Original-PDF gegen den Projektstand abgeglichen, die offenen Kapitel als Vorschläge ausgearbeitet, zwei tatsächliche Prompts für Kapitel 7 abgeglichen sowie Abgabeentwurf und Review-Plan erstellt.
 - Keine neue fachliche Entscheidung als bestätigt dokumentiert, keine Tests ausgeführt und nichts eingereicht. Seitenumfang und Diagrammexport bleiben zu prüfen.
+
+## 034 – Sicherheitsgrenze für Version 1 bestätigt (05.12.2026)
+- Tool: ChatGPT/Dot (Sam). Zweck: Vorschlag zur Abgrenzung von Modellkontext und serverseitiger Durchsetzung abstimmen.
+- Menschliche Entscheidung: „Ja, so übernehmen“ zur freigegebenen, sendungsbezogenen Textnutzung, zum Ausschluss von Rohaufnahmen, Zugangsdaten und fremden Datensätzen sowie zur serverseitigen Durchsetzung von Berechtigungen und Limits unabhängig von Manipulationserkennung.
+- Die technische Ausgestaltung bleibt offen; keine Implementierung, Prüfung oder Messung behauptet.
