@@ -1,6 +1,6 @@
 # 6. Building it with a team of three
 
-**Proposed delivery plan.** Reuse the existing .NET application, Angular UI and model gateway. Give each person an area to lead and another teammate to review.
+**Agreed hypothetical delivery plan. No implementation or live demo is part of this assignment.** Reuse the existing .NET application, Angular UI and model gateway. Give each person an area to lead and another teammate to review.
 
 | Lead | Owns | Dependency / cross-review |
 |---|---|---|
@@ -10,6 +10,6 @@
 
 **Sequence.** Days 1–2: freeze one user journey, evidence contract and reference cases. Days 3–5: complete a vertical slice with the fixed-order path and dispatcher review. Week 2: add the adaptive lookup, caps, safe failure states and the selected negative checks. Defer polished administration and production rollout. If time slips, reduce source breadth, not access checks or human control.
 
-**Two-week demo.** From a synthetic candidate list, open one shipment, use a fresh carrier note to explain why an alert matters, and let the dispatcher decide. Then show an unresolved conflict, a source outage or a reached limit leading to a clear manual handoff; show that unauthorised reads are denied. This is a future demo plan, not completed implementation or test results.
+**What the two-week demo would show.** From a synthetic candidate list, open one shipment; use a fresh carrier note to justify the recommendation and let the dispatcher decide. Then present conflicting authorised sources without guessing a winner and hand the case to the dispatcher for manual verification. Outages, budget exhaustion and denied reads remain planned protection checks, not additional demo scenarios. No demo was built or run.
 
 **AI coding workflow.** Use coding agents for narrow scaffolding, contracts, fixtures or test drafts against reviewed acceptance criteria. No customer data or secrets in prompts. A teammate reviews each generated diff; the team runs checks and owns the merge. For tenant scoping, budget enforcement and expiry, require independent negative tests and do not accept model review alone.

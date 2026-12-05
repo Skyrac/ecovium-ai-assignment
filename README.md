@@ -1,6 +1,6 @@
 # Ecovium – AI Engineer Technical Assignment
 
-**Stand: 05.12.2026 · Evaluation dokumentiert · englischer Abgabeentwurf und Review-Plan erstellt · Daten- und Schutzgrenze bestätigt · Teamplanung und Folgeumfang noch nicht freigegeben · nichts eingereicht.** Die Arbeitsdateien sind die gemeinsame Wissensbasis. Die Originalaufgabe ist verbindlich. Die 240 Minuten sind ein empfohlenes Budget; der tatsächliche Zeitverbrauch ist unbekannt.
+**Stand: 05.12.2026 · Evaluation dokumentiert · englischer Abgabeentwurf und Review-Plan erstellt · Daten- und Schutzgrenze bestätigt · Teamplanung und theoretische Demo bestätigt · Folgeumfang noch nicht freigegeben · nichts eingereicht.** Die Arbeitsdateien sind die gemeinsame Wissensbasis. Die Originalaufgabe ist verbindlich. Die 240 Minuten sind ein empfohlenes Budget; der tatsächliche Zeitverbrauch ist unbekannt.
 
 ## Einstieg und Dateilandkarte
 - [Aufgabenstellung und PDF](00-project/assignment.md) · [Kontext](00-project/context.md) · [Plan und Zeit](00-project/plan.md)
@@ -16,7 +16,7 @@ PDF-Anforderungen mit Seite, Fakten mit Quelle und Datum, Hypothesen und Entsche
 Für das Assignment dürfen wir plausible Annahmen ausdrücklich festlegen und für das Szenario als gegeben verwenden, ohne eine reale Kundenvalidierung zur Voraussetzung zu machen. Annahmen bleiben als solche kenntlich und sind von Tatsachen über ecovium getrennt. Künftige Arbeitsschritte gemeinsam brainstormen: Optionen, Probleme und Trade-offs mit dem Nutzer besprechen, bevor eine Gestaltungsentscheidung als gemeinsam getroffen dokumentiert wird.
 
 ## Nächste Schritte
-1. [Team und Demo](02-design/06-building-it-with-a-team-of-three.md) sowie [nächsten Ausbau](02-design/08-what-you-left-out.md) mit Fabian abgleichen. Die [Daten- und Schutzgrenze](02-design/04-data-safety-and-cost.md) für Version 1 ist bestätigt; Umsetzungsdetails bleiben offen.
+1. [Nächsten Ausbau](02-design/08-what-you-left-out.md) mit Fabian abgleichen. [Team und Demo](02-design/06-building-it-with-a-team-of-three.md) und die [Daten- und Schutzgrenze](02-design/04-data-safety-and-cost.md) sind bestätigt. Das Assignment bleibt theoretisch; keine Umsetzung oder Live-Demo.
 2. [Englischen Abgabeentwurf](03-delivery/submission.md) inhaltlich freigeben, Diagramm prüfen und die fünf Textseiten plus Diagramme im gewählten Format kontrollieren.
 3. [Review](03-delivery/review-preparation.md) vorbereiten: 15-Minuten-Durchlauf üben, Originalprompts bereithalten und Termin prüfen.
 4. Abgabe laut PDF bis 8. Dezember 2026 an den Absender des Assignments, erst nach Freigabe; keine konkrete Uhrzeit im PDF. Online-Review 9.–11. Dezember.

@@ -22,7 +22,7 @@
 
 ## Before handoff
 
-- The v1 model-input and enforcement boundary is confirmed. Resolve or label the demo and second-increment proposals.
+- The v1 data boundary, team plan and hypothetical demo (clear evidence and a conflicting-source handoff) are confirmed. Confirm or label the second-increment proposal. The interview walkthrough presents the design; do not imply a functioning demo exists.
 - Verify eight exact headings, English prose and diagram rendering. Check at most five text pages plus diagrams in the selected export; the Markdown draft has not been paginated.
 - Keep the two original AI prompts and relevant conversations ready. Verify the recipient and review slot from the invitation; do not assume them from the document.
 - Do not send until Fabian reviews the exact document and authorises the send.

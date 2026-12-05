@@ -347,3 +347,7 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 - Tool: ChatGPT/Dot (Sam). Zweck: Vorschlag zur Abgrenzung von Modellkontext und serverseitiger Durchsetzung abstimmen.
 - Menschliche Entscheidung: „Ja, so übernehmen“ zur freigegebenen, sendungsbezogenen Textnutzung, zum Ausschluss von Rohaufnahmen, Zugangsdaten und fremden Datensätzen sowie zur serverseitigen Durchsetzung von Berechtigungen und Limits unabhängig von Manipulationserkennung.
 - Die technische Ausgestaltung bleibt offen; keine Implementierung, Prüfung oder Messung behauptet.
+
+## 035 – Theoretischer Team- und Demoplan bestätigt (05.12.2026)
+- Tool: ChatGPT/Dot (Sam). Zweck: Arbeitsteilung, Reihenfolge und zwei Szenarien für eine hypothetische Zwei-Wochen-Demo zur Entscheidung stellen.
+- Menschliche Entscheidung: Team und Demo übernommen; ausdrücklich nur theoretische Planung, keine Umsetzung. Die Abgabe trennt den geplanten Demo-Inhalt von einer tatsächlich durchgeführten Demo.

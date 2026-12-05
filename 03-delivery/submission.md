@@ -42,7 +42,7 @@ Estimate labour and system costs separately in this assignment; do not claim mea
 
 # 6. Building it with a team of three
 
-One person leads workflow and evaluation, one leads backend and safety, and one leads UI and integration. In days 1–2 agree on the case and evidence contract. First build a fixed-order end-to-end slice, then add adaptive source selection and exercise limits and failure paths. After two weeks, demonstrate a synthetic pickup investigation with evidence, a dispatcher decision and a safe handoff. If capacity is tight, reduce source breadth, not safeguards. Coding agents can draft small changes and tests; another teammate reviews each diff and the team owns test execution and merging.
+One person leads workflow and evaluation, one leads backend and safety, and one leads UI and integration. In days 1–2 agree on the case and evidence contract. First build a fixed-order end-to-end slice, then add adaptive source selection and exercise limits and failure paths. The planned two-week demo would show two synthetic cases: a grounded recommendation when evidence is clear and a manual handoff when sources conflict. This is a delivery plan only; we did not build or run the demo. If capacity is tight, reduce source breadth, not safeguards. Coding agents can draft small changes and tests; another teammate reviews each diff and the team owns test execution and merging.
 
 # 7. Your AI working log
 

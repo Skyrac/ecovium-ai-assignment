@@ -10,7 +10,7 @@ Empfehlung laut PDF: höchstens 240 Minuten inklusive AI, kein hartes Verbot fü
 | Architektur | 45 | erster Ablauf und Diagramm entworfen; Entwurf und Annahmen nicht validiert | unbekannt |
 | Safety | 35 | Daten, Limits, Logging und Fehlerfälle gemeinsam besprochen; Detailfragen offen | unbekannt |
 | Evaluation | 25 | Vergleich, acht Papiertests und Kostenannahmen dokumentiert | unbekannt |
-| Team | 20 | Arbeitsteilung, Reihenfolge und Demo als Vorschlag ausgearbeitet | unbekannt |
+| Team | 20 | Arbeitsteilung, Reihenfolge und Demo als theoretischer Plan bestätigt | unbekannt |
 | Dokumentation | 30 | englischer Entwurf mit acht Kapiteln; Prüfung und Freigabe offen | unbekannt |
 | Review | 20 | 15-Minuten-Ablauf und Diskussionsfragen vorbereitet; keine Probe | unbekannt |
 | **Summe** | **240** | | **unbekannt** |

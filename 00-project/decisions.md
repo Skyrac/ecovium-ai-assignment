@@ -71,3 +71,8 @@
 - Bestätigt am 05.12.2026: Neben den vereinbarten strukturierten Daten darf das Modell nur freigegebene, sendungsbezogene Textnotizen erhalten. Rohaufnahmen, Zugangsdaten, Berechtigungsinternals und fremde Datensätze bleiben außerhalb des Modellkontexts.
 - Quellentext ist Evidenz, keine Anweisung. Berechtigungen und Limits werden serverseitig durchgesetzt, auch wenn manipulative Inhalte nicht erkannt werden. Die Auswahl der optionalen Quellen bleibt adaptiv; der Agent kann daraus keine Rechte ableiten.
 - Offen bleiben Umsetzungsdetails wie die genaue Aufrufzulassung unter Kostengrenzen, Preisgrundlage, Abbruchmechanik und Ausnahmerollen. Keine Behauptung über produktive Gateway-Fähigkeiten.
+
+## D14 – Dreierteam und theoretische Zwei-Wochen-Demo
+- Bestätigt am 05.12.2026: Eine Person führt Dispositionsablauf und Evaluation, eine Backend und Schutzgrenzen, eine UI und Integration. Erst den festen Ablauf durchgängig entwerfen und in einem späteren Projekt bauen, dann adaptive Quellenwahl ergänzen.
+- Die geplante Demo stellt eine nachvollziehbare Empfehlung bei klarer Evidenz und eine manuelle Übergabe bei widersprüchlichen Quellen gegenüber.
+- Für dieses Assignment nur theoretische Planung. Keine Implementierung, keine Testausführung und keine aufgeführte Produktdemo. Der reale 15-Minuten-Review ist ein Walkthrough des Entwurfs.
