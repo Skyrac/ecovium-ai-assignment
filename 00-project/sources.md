@@ -14,3 +14,8 @@
 | S10 | Europäischer Datenschutzausschuss, [Basic principles](https://www.edpb.europa.eu/topics/key-gdpr-concepts/basic-principles_en) | abgerufen 05.12.2026 | DSGVO-Grundsätze umfassen neben Datenminimierung auch Rechtmäßigkeit, Zweckbindung und Vertraulichkeit; keine Bewertung eines konkreten Dienstes |
 
 Öffentliche Anbieterbeschreibungen belegen deren Aussagen, nicht tatsächliche Nutzung, Kundennachfrage oder Fähigkeiten der fiktiven Assignment-Plattform.
+
+## Zeit und Kosten der Evaluation
+- [U.S. DOT, Electronic Freight Management Case Studies, 2012](https://rosap.ntl.bts.gov/view/dot/4036/dot_4036_DS1.pdf#page=24), DEMDACO, S. 13–14: beobachteter Zeitbedarf bei ähnlicher manueller Ausnahmerecherche; kein Marktmittelwert für Abholungen.
+- [Descartes/EASE Logistics, 2021](https://www.descartes.com/content/media/documents/2021-02/cs-ease-logistics.pdf#page=2): Kundenaussage zur Zeitersparnis pro ersetztem Check Call. Keine vollständige Fallzeit.
+- [OpenAI, Latency optimisation](https://developers.openai.com/api/docs/guides/latency-optimization) und [Harvard Systems Group, From Requests to Sessions](https://systems.seas.harvard.edu/blog/agentic-traces-freeinference/): technische Grundlagen für serielle Modell- und Toolaufrufe; keine Logistiklaufzeiten. Abruf der Quellen am 05.12.2026.
