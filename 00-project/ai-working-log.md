@@ -337,3 +337,8 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 
 - Was nicht passte und korrigiert wurde: Die Assistenz schlug zwei Probeläufe und eine Zeitschwelle vor. Der Nutzer stellte klar, dass die Fälle für das Assignment nicht aktiv ausgeführt werden. Die Überarbeitung entfernte Probeläufe und gemessene Schwellen aus dem Umfang der Abgabe, führte die Fälle als Spezifikationen und machte das Kostenbeispiel ausdrücklich hypothetisch.
 - Menschliche Entscheidung: acht Fachfälle plus separate Schutztests; Vorteil bei einem der beiden Maßstäbe Qualität und Prüfaufwand ohne Nachteil beim anderen. Es wurden weder Tests durchgeführt noch Werte gemessen.
+
+## 033 – Abgabeentwurf und Review-Plan (05.12.2026)
+- Nutzerauftrag: „Lese den Arbeitsauftrag aus der pdf (Assignment). Und leite alle weiteren Schritte ein“
+- Tool: ChatGPT/Dot (Sam). Original-PDF gegen den Projektstand abgeglichen, die offenen Kapitel als Vorschläge ausgearbeitet, zwei tatsächliche Prompts für Kapitel 7 abgeglichen sowie Abgabeentwurf und Review-Plan erstellt.
+- Keine neue fachliche Entscheidung als bestätigt dokumentiert, keine Tests ausgeführt und nichts eingereicht. Seitenumfang und Diagrammexport bleiben zu prüfen.

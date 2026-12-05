@@ -1,3 +1,8 @@
 # 8. What you left out
 
-**Provisional scope hypotheses, not final decisions.** Avoid autonomous rebooking and customer contact, broad cross-workflow automation, new services and multi-agent orchestration unless selection and evidence justify them. After a validated first version, consider the next exception type or a carefully authorized action with explicit human approval; select the actual second step only after discovery.
+**Working proposal; the second step is not yet a user decision.**
+
+- No automated contact, changes to shipments or rebooking. Keep the dispatcher responsible.
+- No call recording/transcription, unrestricted search, or autonomous collection of missing information. Use only already available, approved shipment-linked text.
+- No new identity or gateway infrastructure, multi-agent orchestration, or standalone prompt-injection detector. Put access, read-only tools and limits outside the model.
+- **Proposed second step:** after validating the pickup workflow, trial the same read-only evidence-and-review pattern on one adjacent exception, such as a late delivery. Use dispatcher feedback to pick it; do not broaden access or automate actions by default.
