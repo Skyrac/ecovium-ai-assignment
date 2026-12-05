@@ -1,6 +1,8 @@
 # 1. The feature
 
-A dispatcher investigating a possible late pickup needs to distinguish an actual delay from a late scan, a changed appointment or missing evidence. A deterministic job lists candidates; the dispatcher selects one shipment. The feature reads approved shipment-linked evidence, explains the state with sources and offers one next step. The dispatcher alone decides what to do. We chose pickup triage over missing proof of delivery and freight invoice review because it offers a narrow, time-sensitive decision with a clear fixed-order alternative. This is a product hypothesis, not a validated customer finding.
+A dispatcher investigating a possible late pickup needs to distinguish an actual delay from a late scan, a changed appointment or missing evidence. A deterministic job lists candidates; the dispatcher selects one shipment. The feature reads approved shipment-linked evidence, explains the state with sources and offers one next step. The dispatcher alone decides what to do. This is a product hypothesis, not a validated customer finding. The expected benefit is less manual searching and fewer unnecessary escalations, not earlier pickups by itself.
+
+We chose pickup triage over missing proof of delivery, which depends more on document availability, and freight invoice review, which would add tariff and billing-rule scope. Pickup triage offers one time-sensitive operational decision, a small source set and a credible fixed-order baseline.
 
 # 2. Architecture
 
@@ -17,28 +19,34 @@ flowchart LR
   F --> API
 ```
 
-The job refreshes possible exceptions. The UI starts one case and presents evidence and a recommendation. The API derives identity and scope. The workflow handles limits, source choices and validation. Adapters authorise and return scoped evidence from the existing sources. The gateway routes model calls for optional-source selection and synthesis; it does not make operational decisions.
+The job refreshes possible exceptions. The candidate list exposes potential delays, not confirmed failures. The UI starts one case and presents evidence and a recommendation. The API derives identity and scope. The workflow handles limits, source choices and validation. Adapters authorise and return scoped evidence. Shipment records and approved notes supply versioned evidence where available. The gateway routes model calls for optional-source selection and synthesis; it does not make operational decisions.
 
 # 3. Agentic vs. deterministic
 
 | Step | Kind and why | Model authority and failure response |
 |---|---|---|
-| Flag candidate; authenticate; fetch appointment and events | Deterministic: reproducible time and access checks | No authority. Reject unauthorised reads; stale evidence is not proof of failure. |
+| Detect possible delay | Deterministic: compare the latest pickup window and known events | No model authority. Late data can create a false alert; show freshness and refresh the candidate. |
+| Establish scope and read primary evidence | Deterministic: derive tenant and shipment from trusted context | No authority to change scope. Deny unauthorised reads; surface unavailable evidence. |
 | Choose an optional source or stop | Agentic: the next useful evidence depends on the case | May request an allowed read or stop; never change scope or exceed limits. Reject invalid requests and hand off when blocked. |
 | Interpret and recommend | AI-assisted synthesis: notes can be ambiguous | May cite sources and suggest one action, never execute it. Flag uncertainty or ask for manual verification rather than invent evidence. |
-| Validate, review and act | Deterministic validation and human judgment | Validate format and references; the dispatcher checks interpretation and decides. |
+| Validate and show result | Deterministic: check format and evidence references | Reject invalid references or schema. A valid reference does not prove a claim. |
+| Review and act | Human: own the operational decision | No model authority. The dispatcher can reject the recommendation and investigate manually. |
+
+**What the agent adds.** If the primary event already proves an on-time pickup, neither AI variant needs optional reads. Otherwise, a carrier reply saying the driver is still en route may be enough to recommend follow-up; a reply referring to a dispatcher phone confirmation instead makes the approved call note the useful next read. The model chooses that next read or stops based on the content, not a fixed sequence. The summary alone is not the agentic step. If simple predeclared routing and stopping cover these patterns, prefer that simpler policy.
 
 # 4. Data, safety and cost
 
 Use current appointment and relevant history, pickup events with event and receipt times, and approved shipment-linked carrier notes and conversation notes. Raw recordings, unrelated records, credentials and access internals stay out of the model context. We assume a permitted gateway route with no storage or training on submitted content; this is not a compliance claim about ecovium.
 
-Treat source text as evidence, not instructions. The server authorises each scoped read and only exposes read-only tools; safety cannot rely on detecting manipulative text. Enforce configurable limits for cost, source and model calls, and active runtime. The dispatcher can grant a bounded exception below an overall hard cap, after seeing progress and the latest available interim result. Bound retries, distinguish approval waiting from active runtime, and hand off at the cap. Log access and source-version references, not sensitive content. An attributed manual note is session-only.
+Treat source text as evidence, not instructions. The server authorises each scoped read and only exposes read-only tools; safety cannot rely on detecting manipulative text. Enforce configurable limits for cost, source and model calls, and active runtime. The dispatcher can grant a bounded exception below an overall hard cap, after seeing progress and the latest available interim result. Bound retries, distinguish approval waiting from active runtime, and hand off at the cap. As a design assumption, admit a model call only if a conservative cost bound fits the remaining budget and reconcile actual gateway usage afterwards. If a safe bound is unavailable, stop and hand over rather than issue another call. Log access and source-version references, not sensitive content. An attributed manual note is session-only.
 
 # 5. How you would know it works
 
-Before release, compare fixed rules, fixed-order reads with AI synthesis, and adaptive reads with the same AI synthesis. Freeze the evidence and permissions and apply equal human review. Eight paper cases cover a late pickup, delayed or missing scans, changed appointments and contradictions. Apply separate hard checks for access, untrusted text, caps and human control. For a future implementation, repeat ambiguous cases and check that material claims actually follow from cited sources. The adaptive route earns its place only if quality or review effort improves without harming the other, with no critical failures and defensible cost and latency.
+Before release, compare fixed rules, fixed-order reads with AI synthesis, and adaptive reads with the same AI synthesis. Freeze the evidence and permissions and apply equal human review. Keep the model and synthesis instructions the same in both AI variants. Give the fixed-order variant sensible predeclared stopping rules so it is not forced into unnecessary reads. Eight paper cases cover a late pickup, delayed or missing scans, changed appointments and contradictions. Apply separate hard checks for access, untrusted text, caps and human control. For a future implementation, repeat ambiguous cases and check that material claims actually follow from cited sources. The adaptive route earns its place only if quality or review effort improves without harming the other, with no critical failures and defensible cost and latency. If this is inconclusive, retain the fixed-order variant for comparison and revisit the agentic scope before committing to a release.
 
-Estimate labour and system costs separately in this assignment; do not claim measured gains. After release, sample evidence errors and appropriate referrals, and track active handling time, runtime and cost. A regression is more false delay claims on late scans or the same quality at higher cost. No cases were executed here.
+**Illustrative economics, not measured.** At an assumed EUR 45 per dispatcher hour, suppose fixed-order AI needs three active human minutes, eight seconds of system runtime and EUR 0.03 in technical costs, versus two minutes, twelve seconds and EUR 0.05 for adaptive AI. Labour plus technical cost would be EUR 2.28 versus EUR 1.55: EUR 0.73 less per case if the minute is actually saved at the same quality. Without that minute, adaptive AI costs EUR 0.02 more and is four seconds slower. The example excludes development and shared overhead; a rollout decision needs observed case mix and cost, not an extrapolation from eight paper cases.
+
+After release, review sampled evidence errors and appropriate referrals, and track active handling time, runtime and cost. A regression is more false delay claims on late scans or the same quality at higher cost. No cases were executed here.
 
 # 6. Building it with a team of three
 

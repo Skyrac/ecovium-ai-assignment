@@ -355,3 +355,7 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 ## 036 – Zweiten Ausbauschritt festgelegt (05.12.2026)
 - Tool: ChatGPT/Dot (Sam). Zweck: für Kapitel 8 zwischen Vertiefung der Abholuntersuchung und Erweiterung auf verspätete Lieferungen entscheiden.
 - Menschliche Entscheidung: „Zuerst die Abholuntersuchung verbessern“. Verspätete Lieferungen bleiben daher zurückgestellt. Eine Quelle würde erst nach belegtem Bedarf ausgewählt; keine Umsetzung im Assignment.
+
+## 037 – Abgabeentwurf gegen Originalanforderungen gegengeprüft (05.12.2026)
+- Tool: ChatGPT/Dot (Sam). Zweck: Vollständigkeit der acht Kapitel, Begründung der adaptiven Quellenwahl und Kosten-Nutzen-Modell vor der Abgabe prüfen.
+- KI-Beitrag: Ein konkretes Beispiel für eine inhaltsabhängige Quellenwahl, faire Bedingungen für die feste KI-Baseline sowie die vorhandene Sensitivitätsrechnung in den englischen Entwurf übernommen. PDF-Seitengrenze nicht als Zielumfang behandelt; keine Testergebnisse ergänzt.
