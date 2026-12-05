@@ -76,3 +76,7 @@
 - Bestätigt am 05.12.2026: Eine Person führt Dispositionsablauf und Evaluation, eine Backend und Schutzgrenzen, eine UI und Integration. Erst den festen Ablauf durchgängig entwerfen und in einem späteren Projekt bauen, dann adaptive Quellenwahl ergänzen.
 - Die geplante Demo stellt eine nachvollziehbare Empfehlung bei klarer Evidenz und eine manuelle Übergabe bei widersprüchlichen Quellen gegenüber.
 - Für dieses Assignment nur theoretische Planung. Keine Implementierung, keine Testausführung und keine aufgeführte Produktdemo. Der reale 15-Minuten-Review ist ein Walkthrough des Entwurfs.
+
+## D15 – Zweiter Ausbauschritt bleibt bei der Abholuntersuchung
+- Bestätigt am 05.12.2026: Die bestehende Abholuntersuchung zuerst vertiefen; verspätete Lieferungen bleiben zurückgestellt.
+- Konkretisierung für einen späteren Ausbau: Rückmeldungen der Disposition und manuelle Übergaben auf wiederkehrende Evidenzlücken prüfen. Nur bei belegtem Bedarf eine weitere freigegebene, sendungsbezogene Quelle bewerten. Keine konkrete Quelle vorab beschlossen; keine Ausweitung von Rechten oder automatischen Aktionen.

@@ -351,3 +351,7 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 ## 035 – Theoretischer Team- und Demoplan bestätigt (05.12.2026)
 - Tool: ChatGPT/Dot (Sam). Zweck: Arbeitsteilung, Reihenfolge und zwei Szenarien für eine hypothetische Zwei-Wochen-Demo zur Entscheidung stellen.
 - Menschliche Entscheidung: Team und Demo übernommen; ausdrücklich nur theoretische Planung, keine Umsetzung. Die Abgabe trennt den geplanten Demo-Inhalt von einer tatsächlich durchgeführten Demo.
+
+## 036 – Zweiten Ausbauschritt festgelegt (05.12.2026)
+- Tool: ChatGPT/Dot (Sam). Zweck: für Kapitel 8 zwischen Vertiefung der Abholuntersuchung und Erweiterung auf verspätete Lieferungen entscheiden.
+- Menschliche Entscheidung: „Zuerst die Abholuntersuchung verbessern“. Verspätete Lieferungen bleiben daher zurückgestellt. Eine Quelle würde erst nach belegtem Bedarf ausgewählt; keine Umsetzung im Assignment.

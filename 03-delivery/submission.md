@@ -61,4 +61,4 @@ ChatGPT supported discovery and challenged options. Codex in Work kept the proje
 - No automated contact, changes to shipments or rebooking. Keep the dispatcher responsible.
 - No call recording/transcription, unrestricted search, or autonomous collection of missing information. Use only already available, approved shipment-linked text.
 - No new identity or gateway infrastructure, multi-agent orchestration, or standalone prompt-injection detector. Put access, read-only tools and limits outside the model.
-- **Proposed second step:** after validating the pickup workflow, trial the same read-only evidence-and-review pattern on one adjacent exception, such as a late delivery. Use dispatcher feedback to pick it; do not broaden access or automate actions by default.
+- **Second step:** improve pickup investigations before expanding to deliveries. Use dispatcher feedback and sampled manual handoffs to identify what evidence is missing. If one recurring gap warrants it, evaluate one additional authorised, shipment-linked source against the existing workflow. Preserve read-only access, the same hard caps and dispatcher ownership.
