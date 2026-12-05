@@ -10,7 +10,7 @@
 | 2–5 min | Two views of Figure 1 | Show dependencies and trusted boundaries in A; then follow the main path, one lookup loop and the manual handoff in B. |
 | 5–8 min | Compare fixed rules, fixed-order + AI, adaptive + AI | Adaptive retrieval must earn its complexity; synthesis alone is not agency. |
 | 8–11 min | Conflicting evidence, hard cap and human handoff | Source text does not grant authority; no autonomous action. |
-| 11–13 min | Eight future tests and cost example | Explain the adoption rule. State plainly that values are hypothetical and no tests ran. |
+| 11–13 min | Chapter 4 assumptions, chapter 5 hypotheses | Distinguish the cost sensitivity from the planned validation of synthetic cases. Apply the adoption rule; no tests ran. |
 | 13–15 min | Team, scope cuts and AI mistake | First demo is a future plan; one real example of rejected AI advice. |
 
 ## Likely questions
