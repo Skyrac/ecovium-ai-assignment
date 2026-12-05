@@ -1,0 +1,18 @@
+# 3. Agentic vs. deterministic
+
+**Proposed boundary for the selected feature; not yet tested.** Agentic behavior means choosing the next permitted lookup or deciding to stop based on the evidence, not merely producing a text summary. All model choices are constrained by deterministic server controls.
+
+| Step | Kind and why | Model may decide | Model may never decide | When wrong |
+|---|---|---|---|---|
+| Detect candidates and refresh list | Deterministic scheduled job compares the current pickup deadline, relevant statuses and grace period | Nothing | Decide tenant scope or label missing confirmation as proven failure | Stale or late data may cause a false candidate; show freshness, recheck and resolve, or pass unclear cases to the human |
+| Select case, authenticate and authorize | Human selection and deterministic checks establish the security boundary | Nothing | Tenant, principal, permissions or shipment scope | Deny the request; do not reveal another tenant's data |
+| Read appointment and events | Deterministic, reproducible scoped lookups and freshness checks | Nothing | Change records or define authorization | Show unavailable or stale source; no conclusion from missing scan |
+| Choose next evidence lookup or stop | Agentic: the next useful allowed source may depend on the case | Request an allowed source lookup or stop | Arbitrary API, another shipment, exceeding the active cap, or writes | Server rejects invalid calls; at a limit, inform the dispatcher and offer a bounded exception with progress and provisional result. On source failure, continue where possible with bounded retries; inform the dispatcher if blocked |
+| Fetch requested evidence | Deterministic adapter validates each call and rechecks access | Nothing beyond its permitted lookup request | Override server-derived scope or policy | Expose missing source to the user; do not invent evidence |
+| Summarize findings and recommend an action | AI-assisted interpretation and planning; a summary or recommendation alone is not necessarily agentic | Summarize each consulted source and offer one action recommendation; flagging contradictions or abstaining remain proposals | Present unsupported claims as facts, declare non-collection certain from a missing scan, or execute a contact or rebooking | Invalid references or schema can be rejected; unsupported interpretations and unsuitable recommendations can still occur and need human review |
+| Validate and present | Deterministic checks enforce schema and reference provenance | Nothing | Bypass policy, exceed limits, or convert an unsupported claim into a fact | Show evidence and uncertainty, or fail to manual handling; reference validity alone does not establish truth |
+| Review and act | Human exercises operational judgment | Nothing | Authorize itself to change shipment data | Dispatcher rejects the suggestion or investigates independently |
+
+The fixed-rule baseline reads the same sources in a fixed order, compares timestamps and statuses, flags gaps or conflicts, and passes the result to the same human reviewer. Compare accuracy of next checks, unsupported claims, appropriate abstentions, human handling time and total cost on the same cases; do not claim a benefit until measured. If rules are sufficient, do not add an agent merely for novelty; reassess the feature against the assignment's agentic requirement.
+
+Unstructured, authorized conversation notes may include notes derived from recorded calls; assume their text already exists. Their interpretation illustrates why a language model may help, while the adaptive selection of an allowed next lookup is the agentic step. Recording and transcription are not designed as part of this feature rationale.

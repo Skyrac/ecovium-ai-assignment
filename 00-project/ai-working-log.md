@@ -1,0 +1,321 @@
+# AI-Arbeitsprotokoll – Primärquelle
+
+Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; unklare Zeitpunkte, persönliche Ablehnungen und tatsächlicher Zeitverbrauch nicht erfinden. Eine Zusammenfassung für Kapitel 7 entsteht später aus diesem Log.
+
+## 001 – Erste Analyse (04.12.2026 laut Gesprächskontext)
+- Tool: ChatGPT. Zweck: Analyse des Assignments und Ablaufplan.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Das Interview lief sehr vielversprechend. Basierend auf der Aufgabe (PDF) möchte ich eine erste Analyse und einen Ablaufplan erstellen.
+
+- AI-Beitrag: fünf Featurekandidaten, vorläufige Präferenz A/B, exemplarische begrenzte Untersuchung und 240-Minuten-Plan.
+- Menschliche Entscheidung: keine Featurewahl dokumentiert.
+- Nachträgliche Korrektur am 05.12.2026: Die AI schrieb, ein vollständiger Prototyp bringe laut PDF keinen zusätzlichen Vorteil. PDF S. 1 sagt stattdessen, zusätzlicher Zeitaufwand bringe keinen Extra-Credit; Code ist optional und als Sketch zu halten (S. 3). Die Aussage wurde in der Projektbasis entsprechend berichtigt. Keine menschliche Ablehnung dazu dokumentiert. Eine Bewertung wie 23/25 aus nicht validierten Schätzungen ist kein valider Nutzennachweis.
+
+## 002 – Übergabe an Work (bisheriger Chat)
+- Tool: ChatGPT. Zweck: Übergabe und Projektstruktur.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ich möchte das ganze an Work übergeben und mit dem Projekt Ecovium verbinden. Kannst du das direkt übergeben - ansonsten erstelle mir einen Prompt zur Übergabe an Work. Dieser soll auch den Ordner mit .md Dateien befüllen für die einzelnen Bereiche und separat noch für wichtige Projektinformationen, sodass Wissen etc. darin festgehalten wird und wir auf der Basis der Dateien am Ende das Dokument aufsetzen können
+
+- AI-Beitrag: Übergabe vorgeschlagen und laut Gespräch Work-Chat erstellt; Projektzuordnung war dort nicht verifiziert. Menschliche Entscheidung: bestehendes Ecovium-Projekt und persistente Dateien gewünscht; kein Feature ausgewählt.
+
+## 003 – Übernahme und Initialisierung (05.12.2026)
+- Tool: Codex in Work; PDF-Lese- und Projektwerkzeuge. Zweck: Original prüfen und persistente Arbeitsbasis einrichten.
+- Tatsächliche Nutzeranfrage (wortgetreu):
+
+> Continuing from [Analyse und Ablaufplan](chatgpt-conversation://6b12f049-add8-83eb-a687-47f6adf01467): Übernimm das ecovium AI Engineer Technical Assignment im bestehenden Nutzerprojekt „Ecovium“ (falls der Projekt-/Ordnerkontext nicht automatisch verfügbar ist, vom Nutzer auswählen lassen; keinen konkurrierenden Projektordner anlegen). Verwende die angehängte Originaldatei /mnt/data/AI Engineer Technical Assignment - Fabian.pdf und die bisherige Chat-Analyse als Ausgangspunkt; prüfe die PDF als verbindliche Quelle. Ziel: einen persistenten Markdown-Projektordner als Single Source of Truth für die gemeinsame Ausarbeitung einrichten, initial sinnvoll befüllen und anschließend iterativ pflegen. Nicht sofort die Abgabe finalisieren oder ein Produkt implementieren. Aufgabenstellung: ecovium, 4.12.2026, Abgabe 8.12.2026, Review 9.–11.12. (60 Min, 15 Min Walkthrough); empfohlen max. 4 Stunden inkl. AI; englisches Dokument max. 5 Seiten plus Diagramme, PDF oder Markdown, exakt acht Kapitel. Bestehende Multi-Tenant SaaS Plattform, Login/RBAC, Tenant-Daten, REST API, Web UI, Job Runner, Integrationen und Model Gateway mit Routing/Budgets/Audit sind gegeben; .NET/Angular ist optionaler Mapping-Kontext. Eine eigene kleine Feature-Idee mit mindestens einem agentischen Schritt; Team 3, erste Demo nach zwei Wochen, erste Version in wenigen Wochen. Code optional, nur Sketch. Erstelle im ausgewählten Ordner README.md (Einstieg, Dateilandkarte, Status, Arbeitsregeln, nächste Schritte), 00-project/assignment.md (verbindliche Anforderungen mit PDF-Seiten), context.md (Rolle, Plattform, relevante Interviewinformationen getrennt nach Quelle, bestätigte Fakten vs. Annahmen), plan.md (240-Minuten-Budget, Status, verbleibende Zeit), knowledge-base.md (verifiziertes Wissen, Quellen/Datum, Annahmen klar markiert), decisions.md (ADR-light: Kontext, Optionen, Entscheidung/Status, Begründung, Trade-offs), assumptions-and-open-questions.md, ai-working-log.md (echte Prompts wortgetreu, Tool, Beitrag, tatsächliche menschliche Entscheidung, Fehler/Ablehnung nur wenn tatsächlich passiert), sources.md (Quellenregister), 01-discovery/product-discovery.md, feature-candidates.md, feature-selection.md, 02-design/01-the-feature.md, 02-architecture.md, 03-agentic-vs-deterministic.md, 04-data-safety-and-cost.md, 05-how-you-would-know-it-works.md, 06-building-it-with-a-team-of-three.md, 07-your-ai-working-log.md, 08-what-you-left-out.md, 03-delivery/submission.md (noch nicht final, acht Überschriften exakt), review-preparation.md. Passe Struktur bei vorhandenen Dateien an, nichts überschreiben ohne Prüfung; vermeide unnötige Redundanz (Log als Primärquelle, Kapitel als spätere Zusammenfassung). Nutze Markdown und relative Links, Architekturdiagramm bei Bedarf Mermaid. Projektwissen und Arbeitssprache können Deutsch sein, Abgabekapitel Englisch. Initialisiere Dateien mit konkreten bereits bekannten Informationen, nicht nur leeren Vorlagen; unterscheide PDF-Anforderungen, Hypothesen und Entscheidungen. Bisherige Kandidaten A Shipment Exception Triage (eng: missed pickup), B Missing Proof of Delivery Investigation, C Freight Invoice Discrepancy, D Order Fulfillment Blocker, E Shipment Document Readiness. A und B sind vorläufige AI-Favoriten, KEINE Nutzerentscheidung. Hypothese: read-only bounded investigation mit deterministischen Tool-/Tenant-/Policy-Checks, evidenzbasierter Empfehlung, menschlicher Prüfung, kein autonomes Umbuchen. Baseline gegen regelbasierte Lösung; keine unbegründeten Frameworks, Multi-Agent-Systeme, zusätzlichen Services. Zeitbudget früher vorgeschlagen: 15/30/20/45/35/25/20/30/20 Minuten für Analyse/Discovery/Auswahl/Architektur/Safety/Evaluation/Team/Dokumentation/Review (Summe 240); tatsächlichen Verbrauch nur soweit bekannt dokumentieren. Wörtlicher erster Nutzerprompt: „Das Interview lief sehr vielversprechend. Basierend auf der Aufgabe (PDF) möchte ich eine erste Analyse und einen Ablaufplan erstellen.“ Auch aktuellen Übergabeprompt bzw. Nutzeranfrage als tatsächlichen AI-Einsatz protokollieren, nichts erfinden. Wenn sinnvoll, korrigiere und vermerke echte Fehler in bisheriger AI-Analyse (z.B. die Bewertung 23/25 beruht ausschließlich auf nicht validierten Schätzungen; nicht als Evidenz übernehmen; PDF sagt nicht mehr Aufwand bringt extra credit, nicht dass Prototyp generell keinen Vorteil bringt). Nach Initialisierung zuerst Status/Dateien und nächste sinnvolle Discovery-Schritte melden; Feature noch nicht verbindlich auswählen. Bei späterer Recherche verifizierte öffentliche Quellen mit URL/Datum dokumentieren; tatsächliche ecovium-Kundendaten/Interna nicht unterstellen. Fortschritt und Entscheidungen laufend in Dateien pflegen, finale Abgabe aus diesen Dateien ableiten, exakt acht Kapitel in Originalreihenfolge und fünf Seiten plus Diagramme einhalten. Nutzer soll jederzeit aus README und Plan weiterarbeiten können.
+
+- AI-Beitrag: Original-PDF und bisherigen Gesprächsverlauf geprüft, Anforderungen mit Seiten belegt und die vorliegenden Projektdateien initialisiert; überzogene Prototyp-Aussage korrigiert.
+- Menschliche Entscheidung: Nutzer fordert diese Arbeitsweise und noch keine Featureentscheidung. Keine darüber hinausgehende Zustimmung oder Ablehnung unterstellen.
+
+## 004 – Gezielte Discovery (05.12.2026)
+- Tool: Codex in Work mit öffentlicher Websuche. Zweck: Produkt- und Quellenrecherche, Hypothesenvergleich und Vorbereitung einer späteren Auswahl.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Führe die gezielte Discovery durch
+
+- AI-Beitrag: öffentliche Anbieter- und Standardquellen geprüft; A und B mit Persona, Datenannahmen, MVP-Grenzen sowie synthetischen Fällen gegenüber einer regelbasierten Baseline beschrieben; A–E qualitativ verglichen. A als vorläufige Empfehlung vorgeschlagen, ohne empirisch belegten Vorsprung.
+- Menschliche Entscheidung: Discovery beauftragt; keine Featurewahl oder Ablehnung dokumentiert. Tatsächlicher Zeitverbrauch unbekannt.
+
+## 006 – Zusammenfassung und gemeinsame Arbeitsweise (05.12.2026)
+- Tool: Codex in Work. Zweck: bisherigen Stand zusammenfassen und Arbeitsweise für die nächsten Schritte festhalten.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Wie im PDF steht, können wir Annahmen als Gegeben betrachten da dies lediglich eine Probe ist.
+>
+> Ich möchte die bisherigen Ergebnisse als Zusammenfassung haben um eventuelle Änderungen zu besprechen.
+> Für Zukünftige Arbeitsschritte will ich dass wir gemeinsam brainstormen und verschiedene Lösungsansätze und Probleme gemeinsam besprechen.
+
+- AI-Beitrag: bisherigen Stand für die gemeinsame Diskussion aufbereitet und Arbeitsregeln ergänzt. Es wurden dadurch keine konkreten Architekturvorschläge nachträglich als bestätigt erklärt.
+- Menschliche Entscheidung: Annahmen dürfen für das Szenario als gegeben gelten; künftige Lösungsansätze und Probleme gemeinsam besprechen.
+
+## 005 – Featurewahl und Architekturentwurf (05.12.2026)
+- Tool: Codex in Work mit eigenem Worker. Zweck: die Nutzerwahl festhalten und den nächsten Entwurf im bestehenden Projekt ausarbeiten.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ich möchte A nehmen. Starte für den nächsten Schritt einen eigenen Worker im Ecovium Projekt.
+
+- Menschliche Entscheidung: Feature A gewählt und eigener Worker für den nächsten Schritt gewünscht; eine Begründung und weitere Architekturentscheidungen wurden vom Nutzer nicht genannt.
+- AI-Beitrag: Featureumfang, vorläufiges Architekturdiagramm, zugelassene Lesezugriffe, Abbruchpfade und die Abgrenzung zu deterministischen Regeln dokumentiert; Annahmen und Grenzen fortgeschrieben. Tatsächlicher Zeitverbrauch unbekannt. Keine Ablehnung oder nicht stattgefundenen Test erfinden.
+
+## 007 – Vorschlagsliste und Agentenkontext (05.12.2026)
+- Tool: Codex in Work. Zweck: gemeinsame Diskussion zur deterministischen Erkennung und zum systemübergreifenden Kontext.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Wir können noch ergänzen dass deterministisch geprüft wird, welche Sendungen verspätet sind (sollte über einfachen backend job mit date vergleich möglich sein?), sodass die Disponentin bereits eine Vorschlagsliste mit möglicherweise verspäteten Lieferungen erhält.
+>
+> Zu dem Agenten: Gibt es weitere mögliche Knackpunkte - Schnittstellenübergreifende Datenerfassung, benötigter Kontext zum "verstehen" der Ereignisse oder Aufzeichnungen (z. B. Telefonate usw.) die nicht einfach deterministisch erfasst werden können
+
+- Menschliche Vorgabe: eine deterministisch erzeugte Vorschlagsliste ergänzen; Nutzer fragt nach systemübergreifendem Kontext und Telefonaten. Ob auch verspätete Lieferungen und welche Quellen zum MVP gehören, ist gemeinsam zu klären.
+- AI-Beitrag: Job- und Listenentwurf ergänzt, Daten- und Kontextoptionen samt Grenzen für die Diskussion dokumentiert; keine tatsächliche Telefonieintegration behauptet.
+
+## 008 – Abholungen und Gesprächsnotizen (05.12.2026)
+- Tool: Codex in Work. Zweck: Präzisierung des Featureumfangs und der Agentenbegründung festhalten.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ja sorry, ich meinte Abholungen. Gesprächsnotizen und können ebenfalls aus aufgenommenen Telefonaten abgeleitet werden. Ich würde das nur entsprechend festhalten für die Begründung des Agenten, da hier unstrukturierte Daten vorliegen
+
+- Menschliche Festlegung: Vorschlagsliste betrifft Abholungen; Gesprächsnotizen können aus aufgenommenen Telefonaten abgeleitet werden und sollen als Beispiel unstrukturierter Daten für die Agentenbegründung festgehalten werden.
+- AI-Beitrag: Unterscheidung zwischen sprachlicher Interpretation und agentischer Wahl des nächsten Abrufs klargestellt; vorhandenen autorisierten Text als Szenarioannahme beschrieben, ohne eine neue Aufnahme- oder Transkriptionsintegration festzulegen.
+
+## 009 – Zusammenfassung und Handlungsvorschläge (05.12.2026)
+- Tool: Codex in Work. Zweck: gewünschten Ergebnisumfang im Featureentwurf festhalten.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Neben der Auswahl der Quellen sollen auch Handlungsvorschläge abgeleitet werden und eine Zusammenfassung der Erkenntnisse
+
+- Menschliche Festlegung: Neben Quellenauswahl soll der Agent Erkenntnisse zusammenfassen und Handlungsvorschläge ableiten.
+- AI-Beitrag: Feature, Ablauf, Ergebnisformat und Entscheidungsregister ergänzt; menschliche Prüfung bleibt der bisherige Vorschlag, eine autonome Ausführung wurde nicht beschlossen.
+
+## 010 – Prompt für den nächsten Arbeitsschritt (05.12.2026)
+- Tool: Codex in Work. Zweck: einen Übergabeprompt für die gemeinsame Ausarbeitung erstellen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Erstelle einen Prompt für den nächsten Arbeitsschritt
+
+- Menschliche Vorgabe: einen Prompt für die Fortsetzung erstellen; die zuvor vereinbarte gemeinsame Arbeitsweise gilt weiter.
+- AI-Beitrag: Prompt für die gemeinsame Diskussion von Daten, Sicherheit und Kosten vorbereitet; keine neuen Gestaltungsentscheidungen als getroffen dargestellt.
+
+## 011 – Diskussion zu Daten, Sicherheit und Kosten (05.12.2026)
+- Tool: Codex in Work; Gesprächsverlauf und lokale Projektdateien. Zweck: gemeinsame Diskussion vorbereiten.
+- Tatsächlicher Prompt aus dem referenzierten Gespräch (wortgetreu):
+
+> Setze die gemeinsame Ausarbeitung des ecovium AI Engineer Technical Assignments im bestehenden Projekt `F:\Ecovium` fort.
+>
+> Lies zuerst `README.md`, die verbindlichen Anforderungen in `00-project/assignment.md` und die bisherigen Feature- und Architekturentwürfe unter `02-design/`. Nutze die bestehenden Markdown-Dateien als gemeinsame Wissensbasis und prüfe sie, bevor du Änderungen vornimmst.
+>
+> **Aktueller Stand:**
+>
+> - Gewählt ist die Untersuchung möglicherweise verspäteter **Abholungen**.
+> - Ein deterministischer Hintergrundjob soll auffällige Abholungen erkennen und der Disponentin eine Vorschlagsliste bereitstellen.
+> - Für eine ausgewählte Sendung soll ein Agent relevante, berechtigte Informationsquellen untersuchen, Erkenntnisse zusammenfassen und begründete Handlungsvorschläge ableiten.
+> - Neben strukturierten Status- und Termindaten können unstrukturierte Carrier-Mitteilungen und Gesprächsnotizen relevant sein. Gesprächsnotizen können aus aufgenommenen Telefonaten abgeleitet sein. Für das Szenario dürfen wir annehmen, dass freigegebene, sendungsbezogene Textnotizen bereits vorliegen; eine neue Telefonie- oder Transkriptionsintegration müssen wir nicht entwerfen.
+> - Der bisherige Vorschlag sieht vor, dass die Disponentin die Ergebnisse prüft und selbst entscheidet, ob sie eine Maßnahme umsetzt. Die konkrete Ausgestaltung ist noch gemeinsam zu besprechen.
+> - Plausible Annahmen dürfen wir für das Assignment festlegen und als gegeben behandeln. Kennzeichne sie als Annahmen, ohne reale Kundendaten oder ecovium-Interna zu behaupten.
+>
+> **Nächster Arbeitsschritt: Daten, Sicherheit und Kosten.**
+>
+> Erarbeite diesen Schritt ausdrücklich **gemeinsam mit mir**. Stelle zunächst eine kompakte Diskussionsgrundlage mit möglichen Lösungsansätzen und ihren jeweiligen Vor- und Nachteilen vor. Triff noch keine wesentlichen Gestaltungsentscheidungen an meiner Stelle.
+>
+> Betrachte dabei insbesondere:
+>
+> 1. Welche Daten der Agent für die Untersuchung benötigt und welche davon das Modell sehen sollte.
+> 2. Wie wir Datenzugriff, Tenant-Grenzen und die Nutzung unstrukturierter Gesprächsnotizen im Szenario annehmen und begrenzen.
+> 3. Wie der Agent mit widersprüchlichen, veralteten, unvollständigen oder manipulativen Informationen umgehen soll.
+> 4. Welche Grenzen für Tool-Aufrufe, Laufzeit und Kosten sinnvoll wären. Die bisher genannten Zahlen sind lediglich Beispiele und noch nicht vereinbart.
+> 5. Wie Zusammenfassung und Handlungsvorschläge nachvollziehbar bleiben und wann der Agent Unsicherheit oder fehlende Evidenz ausdrücklich benennen sollte.
+> 6. Welche Entscheidung beim Menschen bleibt und was bei technischen Fehlern oder ausgeschöpften Grenzen geschieht.
+>
+> Verwende ein oder zwei konkrete Beispielszenarien aus der Abholuntersuchung. Vergleiche dort, wo es hilft, einfache Alternativen. Nutze das bestehende Model Gateway und die vorhandene Plattform; schlage zusätzliche Dienste oder Frameworks nur vor, wenn du ihren Nutzen begründen kannst.
+>
+> Stelle mir anschließend die wichtigsten offenen Entscheidungen zur Diskussion. Gehe schrittweise vor, damit wir gemeinsam brainstormen können. Halte bestätigte Entscheidungen und relevante Annahmen nach unserer Diskussion in den passenden Projektdateien fest; dokumentiere tatsächliche Prompts und Entscheidungen im AI-Arbeitsprotokoll. Finalisiere noch nicht die Abgabe und implementiere kein Produkt.
+
+- Tatsächlicher Fortsetzungsauftrag (wortgetreu):
+
+> Continuing from [Daten Sicherheit Kosten diskutieren](chatgpt-conversation://6b13d6f9-9838-83ea-b350-30b2b8400477): Setze die gemeinsame Ausarbeitung des ecovium AI Engineer Technical Assignments im lokalen Projekt F:\Ecovium fort. Lies zuerst README.md, 00-project/assignment.md und die Feature-/Architekturentwürfe unter 02-design/ sowie relevante vorhandene Protokolle. Nutze den vollständigen Nutzerauftrag dieser Nachricht als verbindlichen Kontext: zunächst nur kompakte Diskussionsgrundlage für Daten, Sicherheit und Kosten mit Alternativen, Vor-/Nachteilen, ein bis zwei Abholbeispielen; offene Entscheidungen schrittweise mit Nutzer diskutieren, keine wesentlichen Entscheidungen vorwegnehmen, keine Implementierung oder finale Abgabe. Erst bestätigte Entscheidungen und relevante Annahmen in passenden Dateien dokumentieren und tatsächliche Prompts/Entscheidungen im AI-Arbeitsprotokoll erfassen. Bestehende Plattform und Model Gateway nutzen; keine neuen Dienste ohne begründeten Nutzen.
+
+- AI-Beitrag: bisherigen Gesprächsverlauf und Projektunterlagen gelesen; Diskussionsgrundlage zu Daten, Sicherheitsgrenzen und Kosten vorbereitet.
+- Menschliche Entscheidung: gemeinsame schrittweise Diskussion beauftragt; keine neuen Entscheidungen zu Datenfreigabe, Schutzmaßnahmen, Grenzwerten oder Autonomie getroffen.
+
+## 012 – Daten, Zugriff, Ergebnis und Grenzen (05.12.2026)
+- Tool: Codex in Work. Zweck: Nutzerentscheidungen in die gemeinsame Wissensbasis übernehmen und offene Fragen weiter diskutieren.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Daten: Wir nehmen Ansatz B, sollten ejdoch in Betracht ziehen wie wir potenziell falsche/manipulierte Inhalte identifizieren können - Die Identifikation von falschen/manipulierten Inhalten ist nur angedacht, wird aber nicht final ausgearbeitet.
+>
+> Zugriff: Der Agent bekommt Read-Only Zugriffe und zusätzlich werden Serverseitig nur Informationen herausgegeben die zwingend für die Arbeit des Agenten notwendig sind. Der Agent soll basierend auf dem aktuellen Status selbst entscheiden welche Quellen er abfragt und nach dem Ansatz "so wenig wie möglich, so viel wie nötig" um eine möglich hohe konfidenz in seinem Ergebnis zu erhalten.
+>
+> Unsicherheit: Der Agent gibt nur eine Handlungsempfehlung und eine Zusammenfassung der jeweiligen abgefragten Quellen. Die Entscheidung liegt am Ende beim Disponent.
+>
+> Im ersten durchlauf würde ich sehr "lose" feste grenzen definieren sodass das Modell erstmal viel Spielraum hat und wir darüber in Ursachenforschung gehen können warum kosten eventuell höher ausfallen als gewollt.
+
+- Menschliche Entscheidungen: Strukturierte und freigegebene unstrukturierte Daten als mögliche Quellen; read-only, serverseitige Minimierung und adaptive Quellenauswahl; eine Empfehlung und Zusammenfassungen der abgefragten Quellen, operative Entscheidung beim Disponenten; zunächst lockere feste Grenzen zur Kostenanalyse.
+- Offen: Erkennung falscher/manipulierter Inhalte nur angedacht; konkrete Datenfelder, Konfidenz, Grenzwerte, Messgrößen und Verhalten bei Grenzen nicht beschlossen.
+- AI-Beitrag: Entscheidungen in Design und Register übernommen; nächste Diskussionspunkte vorbereitet. Keine neuen Schwellenwerte oder Prüfverfahren als beschlossen eingetragen.
+
+## 013 – AI-Tracing und Ausnahmefreigabe (05.12.2026)
+- Tool: Codex in Work. Zweck: Nachvollziehbarkeit und Vorgehen bei erreichten Grenzen gemeinsam konkretisieren.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ich möchte generell ein gutes logging und tracing für die AI, damit wir Wissen was gemacht wurde, an welchen Stellen was fehlgeschlagen ist und auch prüfen können warum eventuell falsche Maßnahmen vorgeschlagen wurden (falls es vorkommt).
+>
+> Wenn eine Grenze erreicht wird, soll die Disponentin Bescheid bekommen und Ausnahmen freigeben können. Dabei soll der Agent aber bereits mitgeben, was sein vorläufiges Ergebnis wäre und wie weit er ist bzw. eine neue Grenze mitdefinieren damit er auch mit Ausnahme nicht unendlich weiterläuft
+
+- Menschliche Entscheidungen: AI-Arbeitsschritte, Fehler und mögliche Ursachen falscher Vorschläge nachvollziehbar machen. Beim Erreichen einer Grenze Disposition informieren, vorläufiges Ergebnis und Fortschritt anzeigen sowie eine neue Grenze für eine freigabepflichtige Ausnahme mitdefinieren.
+- Offen: konkrete Logdaten und Aufbewahrung, Grenzwerte und technische Durchsetzung, wiederholte Ausnahmen und Fall eines nicht verfügbaren Zwischenstands.
+- AI-Beitrag: Entscheidungen im Entwurf und Register aufgenommen; offene Umsetzungs- und Datenschutzfragen für die Diskussion vorbereitet.
+
+## 014 – Datenminimierung im Logging (05.12.2026)
+- Tool: Codex in Work. Zweck: die Nutzerentscheidung zur Nachvollziehbarkeit dokumentieren.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Beim Logging speichern wir keine Sensiblen Daten, sondern nur Verweise darauf (welche Daten wurden abgerufen/ausgewertet). Dann kann man diese gezielt abfragen/durchsuchen falls notwendig.
+
+- Menschliche Entscheidung: Keine sensiblen Daten im Log; Verweise auf abgerufene bzw. ausgewertete Daten für gezielte spätere Abfragen oder Suche.
+- AI-Beitrag: Entscheidung in Sicherheitsentwurf und Register übernommen; Verfügbarkeit und Zugriff auf den historischen Quellenstand als offene Frage festgehalten.
+
+## 015 – Annahme zu Quellenversionen (05.12.2026)
+- Tool: Codex in Work. Zweck: Annahme zur späteren Überprüfbarkeit von Quellen festlegen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Das passt
+
+- Menschliche Entscheidung: Zustimmung zum unmittelbar zuvor vorgeschlagenen Szenario: Freigegebene Quellen sind bereits versioniert abrufbar und der Logverweis bezeichnet die verwendete Version. Dies ist eine Annahme für das Assignment, keine Aussage über die reale ecovium-Plattform.
+- AI-Beitrag: angenommene Versionierbarkeit in Sicherheitsentwurf, Architektur und Entscheidungsregister übernommen; konkrete Zugriffs- und Aufbewahrungsregeln bleiben offen.
+
+## 016 – Gesamtobergrenze für Ausnahmen (05.12.2026)
+- Tool: Codex in Work. Zweck: Grenze für wiederholte Ausnahmefreigaben festlegen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Gesamtobergrenze
+
+- Menschliche Entscheidung: Zustimmung zur unmittelbar zuvor vorgestellten Gesamtobergrenze: Mehrere Ausnahmen sind innerhalb einer festen Gesamtgrenze für die Untersuchung möglich; danach übernimmt die Disposition die weitere Klärung. Konkrete Werte und Dimensionen sind noch nicht festgelegt.
+- AI-Beitrag: Entscheidung in Sicherheitsentwurf, Architektur und Register übernommen; Einzelheiten bleiben offen.
+
+## 017 – Größen der Gesamtobergrenze (05.12.2026)
+- Tool: Codex in Work. Zweck: die gemeinsam gewählten Größen der Gesamtobergrenze festhalten.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Das passt
+
+- Menschliche Entscheidung: Zustimmung zum unmittelbar zuvor vorgeschlagenen Ansatz aus Kosten der gesamten Untersuchung einschließlich Ausnahmen, Anzahl der Modell- und Quellenaufrufe und aktiver Laufzeit; Wartezeit auf eine menschliche Freigabe getrennt betrachten. Zahlenwerte und technische Durchsetzung bleiben offen.
+- AI-Beitrag: Größen im Sicherheitsentwurf, in der Architektur und im Entscheidungsregister ergänzt.
+
+## 018 – Unzureichende Evidenz (05.12.2026)
+- Tool: Codex in Work. Zweck: Umgang mit fehlenden Informationen besprechen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ich nehme an, dass der Agent die fehlenden Informationen nicht selbständig anfordern kann (im ersten Schritt), daher würde ich zu A tendieren.
+
+- Menschliche Präferenz: Tendenz zu der unmittelbar zuvor angebotenen Option A: manuelle Klärung als eine Handlungsempfehlung und Lücken in den Quellenzusammenfassungen benennen. Nutzer nimmt für den ersten Schritt an, dass der Agent fehlende Informationen nicht selbständig anfordern kann. Kriterien für unzureichende Evidenz sind offen.
+- AI-Beitrag: Präferenz und Annahme als vorläufig dokumentiert, ohne sie als abschließend zu kennzeichnen.
+
+## 019 – Modellverarbeitung und Datenminimierung (05.12.2026)
+- Tool: Codex in Work, öffentliche Websuche. Zweck: Nutzerannahme zur Modellverarbeitung dokumentieren und DSGVO-Grundsätze knapp einordnen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ich nehme an, dass wir ein DSGVO Konformes Modell für die Verarbeitung verwenden, dass Daten weder speichert noch darauf trainiert. Daher dürfen sensible Daten an das Modell weitergegeben werden, es sollte jedoch Serverseitig darauf geachtet werden, dass nur wirklich notwendige Daten weitergegeben werden.
+
+- Menschliche Annahme: Für das Szenario ein DSGVO-konformes Modell ohne Speicherung und Training auf den verarbeiteten Daten annehmen; notwendige sensible Daten dürfen ans Modell, serverseitig auf wirklich notwendige Daten begrenzen.
+- AI-Beitrag: Annahme in Architektur und Sicherheitsentwurf übernommen; öffentliche DSGVO-Grundsätze des EDPB als Quelle ergänzt. Kein konkretes Modell oder tatsächliche ecovium-Fähigkeiten überprüft.
+
+## 020 – Feste Datenauswahl (05.12.2026)
+- Tool: Codex in Work. Zweck: serverseitige Datenminimierung für den ersten Schritt festlegen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Im ersten Schritt feste Auswahl.
+
+- Menschliche Entscheidung: Zustimmung zum unmittelbar zuvor vorgestellten Ansatz einer festen serverseitigen Auswahl je Quelle. Die adaptive Auswahl der erlaubten Quellen durch den Agenten bleibt bestehen; konkrete Felder oder Ausschnitte sind offen.
+- AI-Beitrag: Entscheidung in Sicherheitsentwurf, Architektur und Register übernommen.
+
+## 029 - Vergleichsvarianten für die Evaluation (05.12.2026)
+- Tool: Codex in Work. Zweck: Vergleichsbasis für die Evaluation gemeinsam festlegen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Variante 2
+
+- Menschliche Entscheidung: Zustimmung zur unmittelbar zuvor vorgestellten Variante mit drei Vergleichsarmen: feste Regeln mit fester Reihenfolge, feste Reihenfolge mit KI-Auswertung und adaptiver Agent. Gleiche synthetische Fälle, Berechtigungsumfang und menschliche Prüfung.
+- AI-Beitrag: Vergleichsentscheidung im Evaluationsentwurf und Entscheidungsregister dokumentiert. Fallumfang und Bewertungsmaßstäbe bleiben offen; es wurden keine Ergebnisse gemessen.
+
+## 025 – Quellenausfall und manuelle Ergänzung (05.12.2026)
+- Tool: Codex in Work. Zweck: Verhalten bei nicht erreichbarer Datenquelle besprechen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Weiteruntersuchung mit geplanten Retry-Mechanismus ohne in Endlosaufrufe auszuufern. Sollte der Ausfall weitere Untersuchungen blockieren soll das an die Disponentin weitergegeben werden. Die Untersuchung kann dann fortgesetzt werden oder manuell übernommen (das man z. B. die Informationen aus der Quelle manuell an den Agenten übergibt)
+
+- Menschliche Entscheidung: Bei Quellenausfall weiter untersuchen und Wiederholungen begrenzen; bei blockierendem Ausfall Disposition informieren und Fortsetzung oder manuelle Übernahme ermöglichen. Manuelle Übergabe von Quellinformationen an den Agenten als Beispiel.
+- AI-Beitrag: Entscheidung in Architektur, Sicherheitsentwurf und Register aufgenommen; konkrete Wiederholungsregeln und Umgang mit manuell übergebenen Informationen bleiben offen.
+
+## 026 – Temporäre manuelle Ergänzung (05.12.2026)
+- Tool: Codex in Work. Zweck: Umgang mit von der Disposition ergänzten Informationen klären.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ja, die manuelle Ergänzung wird nicht versioniert und nicht gespeichert. Sie dient nur der aktuellen Untersuchung vom Agent und wird in den Logs erwähnt.
+
+- Menschliche Entscheidung: Zustimmung zum unmittelbar zuvor vorgestellten Vorgehen mit Herkunft und Zeitpunkt sowie Kennzeichnung als eigene Informationsquelle. Die Ergänzung wird nicht gespeichert und nicht versioniert, dient nur der aktuellen Untersuchung und ihre Verwendung wird im Log erwähnt. Die bestehende Entscheidung, keine sensiblen Inhalte im Log zu speichern, gilt weiter.
+- AI-Beitrag: temporäre Behandlung und ihre Grenze für spätere Nachvollziehbarkeit in Entwurf und Register übernommen; Wiederherstellung verlorenen Kontexts bleibt offen.
+
+## 027 – Session für manuelle Ergänzungen (05.12.2026)
+- Tool: Codex in Work. Zweck: Verfügbarkeit manuell ergänzter Informationen klären.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Die Daten sollen in der Session festgehalten werden, sollten sie trotzdem nicht mehr verfügbar sein kann erneut eine manuelle Eingabe erfolgen
+
+- Menschliche Entscheidung: Manuell ergänzte Daten werden für die aktuelle Untersuchung in der Session vorgehalten; sind sie trotzdem nicht verfügbar, kann die Disposition sie erneut eingeben. Die zuvor festgelegte fehlende dauerhafte Speicherung und Versionierung sowie inhaltsfreie Log-Erwähnung gelten weiter.
+- AI-Beitrag: Entscheidung in Sicherheitsentwurf, Architektur und Register ergänzt; technische Session-Umsetzung bleibt offen.
+
+## 028 – Nächste Schritte anhand des PDFs (05.12.2026)
+- Tool: Codex in Work; Original-PDF und Projektdateien. Zweck: verbleibende Schritte für das Assignment einordnen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Was sind die nächsten Schritte für das Assignment (pdf im ordner) ?
+
+- AI-Beitrag: Originalaufgabe und Stand der Arbeitsdateien geprüft, nächste Schritte priorisiert sowie README und Plan aktualisiert. Keine neuen fachlichen Entscheidungen getroffen.
+
+## 021 – Quellenauswahl und Freitexte (05.12.2026)
+- Tool: Codex in Work. Zweck: Datenumfang für den ersten Schritt besprechen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Wir grenzen Freitexte erstmal nicht ein. Der rest passt
+
+- Menschliche Entscheidung: Freitexte zunächst nicht eingrenzen; Zustimmung zur unmittelbar zuvor vorgestellten Auswahl: aktuelles Abholfenster und gegebenenfalls frühere Terminänderungen, abholrelevanter Status mit Ereignis- und Empfangszeit sowie freigegebener sendungsbezogener Text mit Zeitpunkt und Quellenverweis.
+- AI-Beitrag: Auswahl und Verzicht auf Freitextbegrenzung in Architektur und Sicherheitsentwurf übernommen; mögliche unnötige Angaben im vollständigen Text als Trade-off festgehalten.
+
+## 022 – Kein neuer Zwischenstand verfügbar (05.12.2026)
+- Tool: Codex in Work. Zweck: Verhalten bei nicht erzeugbarem Zwischenstand klären.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ja
+
+- Menschliche Entscheidung: Zustimmung zum unmittelbar zuvor vorgestellten Vorgehen: Ist bei einer erreichten Grenze wegen Ausfall oder fehlendem Budget kein neuer Zwischenstand erzeugbar, erhält die Disposition den zuletzt verfügbaren Zwischenstand oder einen ausdrücklichen Hinweis, dass keiner vorliegt.
+- AI-Beitrag: Entscheidung in Sicherheitsentwurf, Architektur und Register übernommen; technische Verfügbarkeit bleibt offen.
+
+## 023 – Konfigurierbare Grenzwerte (05.12.2026)
+- Tool: Codex in Work. Zweck: Festlegung der Grenzwerte besprechen.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Ich möchte noch keine festen Werte hinterlegen, sondern diese über Konfiguration dynamisch vor dem ersten Lauf festgelegt werden können (bzw. auch danach)
+
+- Menschliche Entscheidung: Keine konkreten Grenzwerte jetzt festlegen; diese sollen vor dem ersten Lauf und auch später über Konfiguration festgelegt beziehungsweise angepasst werden können. Ob Änderungen auf bereits laufende Untersuchungen wirken, ist noch offen.
+- AI-Beitrag: Konfigurierbarkeit in Sicherheitsentwurf, Architektur und Entscheidungsregister ergänzt; konkrete Werte nicht erfunden.
+
+## 024 – Gültigkeit von Konfigurationsänderungen (05.12.2026)
+- Tool: Codex in Work. Zweck: Anwendung geänderter Grenzwerte klären.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Die Änderung tritt erst bei einem neuen Durchlauf in Kraft
+
+- Menschliche Entscheidung: Änderungen der Grenzwertkonfiguration gelten erst bei einem neuen Durchlauf; laufende Untersuchungen behalten ihre bisherigen Werte. Freigegebene Ausnahmen sind weiterhin innerhalb der für den Lauf geltenden Gesamtobergrenze möglich.
+- AI-Beitrag: Entscheidung in Sicherheitsentwurf, Architektur und Register übernommen.
+
+## 030 – GitHub- und Dot-Zugriff (05.12.2026)
+- Tool: Codex in Work; lokale Git- und GitHub-Werkzeuge. Zweck: Veröffentlichung des Projektstands und Einrichtung von Sam-Zugriff.
+- Tatsächlicher Prompt (wortgetreu):
+
+> Kannst du die Daten in ein öffentliches Git Repo stellen und meinem Dot (Sam) Schreibenden Zugriff auf das Repository erteilen?
+>
+> Zusätzlich wäre es gut wenn wir dem Dot (Sam) Zugriff auf Codex und den Ecovium Projektordner geben und alles entsprechend konfigurieren
+
+- Menschlicher Auftrag: öffentliches Repository sowie schreibenden Zugriff für Sam und Zugriff auf Codex und den Projektordner einrichten.
+- AI-Beitrag: Veröffentlichungsumfang und bestehende Zugänge geprüft; der Einrichtungsstatus muss anhand tatsächlich verifizierter Ergebnisse angegeben werden.

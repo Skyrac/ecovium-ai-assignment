@@ -1,0 +1,3 @@
+# 6. Building it with a team of three
+
+**Initial delivery hypothesis.** Three people jointly own a vertical slice: one coordinates product and evaluation, one leads server/tool boundaries, one leads UI/integration, with cross-review rather than isolated silos. First establish a case and test fixtures, then implement a minimal end-to-end slice, then adversarial checks and review. A two-week demo should show a normal case, evidence and human review, plus a failure or unsafe-input case. AI coding agents may propose implementation and tests; team members inspect, run and own them. Exact roles and schedule remain open.

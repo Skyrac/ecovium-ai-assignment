@@ -1,0 +1,3 @@
+# Review preparation
+
+**Not yet a rehearsal.** Online review 9–11 December 2026: 60 minutes including a 15-minute walkthrough; bring prompts and conversations (PDF S. 4). After selection, prepare a concise walkthrough of user/problem, alternatives and baseline, architecture, agentic boundary, safety, evaluation, team plan, actual AI mistake and scope cuts. Practice answers to why this feature, why this boundary, where to cut further, and what AI got wrong. Verify final document is English, at most five pages plus diagrams and uses exactly the eight original sections in order. Decide PDF or Markdown only when ready.
