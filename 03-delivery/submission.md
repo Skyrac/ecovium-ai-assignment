@@ -6,20 +6,73 @@ We chose pickup triage over missing proof of delivery, which depends more on doc
 
 # 2. Architecture
 
+**Figure 1. Pickup investigation architecture: component view (A) and activity view (B).**
+
 ```mermaid
-flowchart LR
-  J[Existing job runner] --> L[Deterministic candidate list]
-  L --> UI[Angular dispatcher UI]
-  UI --> API[Existing SaaS API]
-  API --> F[.NET investigation workflow]
-  F --> R[Scoped read-only adapters]
-  R --> S[(Shipment records and approved notes)]
-  F --> G[Existing model gateway]
-  G --> F
-  F --> API
+flowchart TB
+    D["Dispatcher"]
+    subgraph Platform["Existing SaaS platform • proposed features are in-process components"]
+        UI["«component» Angular dispatcher UI"]
+        API["«component» REST API"]
+        RUN["«component» Existing job runner"]
+        JOB["«component» Pickup candidate detection"]
+        LIST["«view» Tenant-scoped candidate list"]
+        ORCH["«component» .NET investigation workflow<br/>Run state · model loop · result validation"]
+        POLICY["«component» Server policy<br/>Scope · allow-list · limits"]
+        AD["«component» Scoped read-only adapters"]
+        DATA[("Shipment data and approved linked notes")]
+        GATE["«component» Existing model gateway"]
+        AUD["«interface» Existing audit / telemetry"]
+    end
+    D -->|Select case, review, approve if eligible| UI
+    UI -->|List, start, read progress or submit decision| API
+    API -->|List permitted candidates| LIST
+    API -->|Trusted context and shipment ID| ORCH
+    RUN -->|Schedule| JOB
+    JOB -->|Refresh possible exceptions| LIST
+    JOB -->|Read appointment and events| AD
+    ORCH -->|Authorize and check limits| POLICY
+    ORCH -->|Request allow-listed reads| AD
+    AD -->|Enforce source and shipment scope| POLICY
+    AD -->|Read| DATA
+    ORCH -->|Filtered evidence and tool definitions| GATE
+    GATE -.->|Lookup proposal, result and usage| ORCH
+    ORCH -->|Outcome, usage and safe references| AUD
 ```
 
-The job refreshes possible exceptions. The candidate list exposes potential delays, not confirmed failures. The UI starts one case and presents evidence and a recommendation. The API derives identity and scope. The workflow handles limits, source choices and validation. Adapters authorise and return scoped evidence. Shipment records and approved notes supply versioned evidence where available. The gateway routes model calls for optional-source selection and synthesis; it does not make operational decisions.
+**A. Component view** shows the existing Angular UI, API, job runner, tenant data and gateway, and how the proposed .NET feature fits into them. The pickup job updates a logical candidate view without a model call. The API binds the authenticated principal to one shipment. The workflow manages the investigation; its policy module and read-only adapters enforce permissions and limits. The gateway routes model calls but cannot reach tenant sources. Telemetry receives safe metadata and references only.
+
+```mermaid
+flowchart TB
+    I((●)) --> U(["Dispatcher: select candidate"])
+    U --> A["Server: derive scope and check access"]
+    A --> Q{"Authorised?"}
+    Q -->|No| R(["Deny without disclosing data"])
+    Q -->|Yes| P["Read current appointment and events"]
+    P --> C{"Primary evidence sufficient?"}
+    C -->|Yes| O["Compose or validate result"]
+    C -->|No| M["Within limits: request model decision"]
+    M --> K{"Model output?"}
+    K -->|Finish| O
+    K -->|Proposed read| B{"Read permitted within active limits?"}
+    K -->|Invalid output or unavailable model| H["Manual handoff: show reason and available evidence"]
+    B -->|Yes| T["Read source; retries count towards limits"]
+    T -->|Progress possible| M
+    T -->|Blocked| H
+    B -->|Scope denied or hard cap| H
+    B -->|Eligible run limit| E{"Dispatcher approves bounded extension?"}
+    E -->|Yes, under hard cap| B
+    E -->|No or expired| H
+    O --> V{"Result valid and evidence adequate?"}
+    V -->|Yes| S["Show source summaries and one recommendation"]
+    V -->|No| H
+    S --> D["Dispatcher decides and acts"]
+    H --> D
+    D --> F((◉))
+    R --> F
+```
+
+**B. Activity view** starts when the dispatcher selects a candidate. The server checks scope and reads the primary evidence first. The model may propose an optional read or stop; it never executes tools or grants an exception. If a normal limit is reached, the dispatcher sees progress and can approve an extension only inside the hard cap. Denied access, a hard cap, an unavailable source that blocks progress or invalid output lead to a safe refusal or manual handoff. The dispatcher owns the operational decision.
 
 # 3. Agentic vs. deterministic
 

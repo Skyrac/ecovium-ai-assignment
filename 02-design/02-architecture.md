@@ -2,26 +2,73 @@
 
 **Proposed design; not implemented or validated.** The platform elements marked existing are given by the assignment; the internal feature workflow, lookup contracts and data sources are proposed and their availability is an explicit assumption. All reads and model calls are on behalf of the authenticated user and selected shipment.
 
+## A. UML component view
+
 ```mermaid
-flowchart LR
-    User[Dispatcher] -->|Select shipment; start and review| UI
-    subgraph Platform[Existing SaaS platform]
-      Runner[Existing job runner] -->|Scheduled deterministic pickup check| Monitor[Proposed monitoring job]
-      Monitor -->|Read scoped appointment and status| Data
-      Monitor -->|Candidate list, refresh and resolve| Cases[Proposed candidate list]
-      UI[Web UI] -->|Authenticated request| API[REST API]
-      API -->|List permitted candidates| Cases
-      API -->|Principal and shipment| Flow[Proposed investigation workflow]
-      Flow -->|Authorize every scoped read| Tools[Proposed read-only tool adapters]
-      Tools --> Data[(Tenant shipment data / allowed integrations)]
-      Flow -->|Policy-filtered context and requests| Gateway[Existing model gateway]
-      Gateway -->|Proposed tool choice or structured result| Flow
-      Flow -->|Result or limit reached| API
+flowchart TB
+    D["Dispatcher"]
+    subgraph Platform["Existing SaaS platform • proposed features are in-process components"]
+        UI["«component» Angular dispatcher UI"]
+        API["«component» REST API"]
+        RUN["«component» Existing job runner"]
+        JOB["«component» Pickup candidate detection"]
+        LIST["«view» Tenant-scoped candidate list"]
+        ORCH["«component» .NET investigation workflow<br/>Run state · model loop · result validation"]
+        POLICY["«component» Server policy<br/>Scope · allow-list · limits"]
+        AD["«component» Scoped read-only adapters"]
+        DATA[("Shipment data and approved linked notes")]
+        GATE["«component» Existing model gateway"]
+        AUD["«interface» Existing audit / telemetry"]
     end
-    API -->|Source summaries and one recommendation| UI
+    D -->|Select case, review, approve if eligible| UI
+    UI -->|List, start, read progress or submit decision| API
+    API -->|List permitted candidates| LIST
+    API -->|Trusted context and shipment ID| ORCH
+    RUN -->|Schedule| JOB
+    JOB -->|Refresh possible exceptions| LIST
+    JOB -->|Read appointment and events| AD
+    ORCH -->|Authorize and check limits| POLICY
+    ORCH -->|Request allow-listed reads| AD
+    AD -->|Enforce source and shipment scope| POLICY
+    AD -->|Read| DATA
+    ORCH -->|Filtered evidence and tool definitions| GATE
+    GATE -.->|Lookup proposal, result and usage| ORCH
+    ORCH -->|Outcome, usage and safe references| AUD
 ```
 
-**Components.** The existing job runner schedules a proposed deterministic monitoring job; the job derives and refreshes the candidate list per tenant, with no model call. The candidate list is a logical view and need not be a new service or database. The web UI displays permitted candidates, starts one case and presents evidence and uncertainty for human review. The REST API authenticates and passes the trusted principal and shipment identifier to the workflow. The proposed in-process workflow enforces limits, orchestrates permitted calls and validates output before presentation. The proposed adapters re-authorize each tenant- and shipment-scoped read and return evidence with stable references, source timestamps and freshness. Tenant data and permitted integrations supply the assumed appointment, event and carrier-note records. The existing model gateway routes model calls and provides its given budget/audit capabilities; per-run enforcement and data-routing policy remain design assumptions.
+## B. UML activity view
+
+```mermaid
+flowchart TB
+    I((●)) --> U(["Dispatcher: select candidate"])
+    U --> A["Server: derive scope and check access"]
+    A --> Q{"Authorised?"}
+    Q -->|No| R(["Deny without disclosing data"])
+    Q -->|Yes| P["Read current appointment and events"]
+    P --> C{"Primary evidence sufficient?"}
+    C -->|Yes| O["Compose or validate result"]
+    C -->|No| M["Within limits: request model decision"]
+    M --> K{"Model output?"}
+    K -->|Finish| O
+    K -->|Proposed read| B{"Read permitted within active limits?"}
+    K -->|Invalid output or unavailable model| H["Manual handoff: show reason and available evidence"]
+    B -->|Yes| T["Read source; retries count towards limits"]
+    T -->|Progress possible| M
+    T -->|Blocked| H
+    B -->|Scope denied or hard cap| H
+    B -->|Eligible run limit| E{"Dispatcher approves bounded extension?"}
+    E -->|Yes, under hard cap| B
+    E -->|No or expired| H
+    O --> V{"Result valid and evidence adequate?"}
+    V -->|Yes| S["Show source summaries and one recommendation"]
+    V -->|No| H
+    S --> D["Dispatcher decides and acts"]
+    H --> D
+    D --> F((◉))
+    R --> F
+```
+
+**Responsibilities and contracts.** The job runner schedules candidate detection; the detection component refreshes a logical candidate view from appointment and status evidence. The UI starts one case, renders progress and accepts human decisions. The API derives identity and binds it to the selected shipment. The workflow owns the run state and orchestrates the loop. Its policy module checks scope, allowed operations and the budget snapshot; the adapters repeat scope checks on every source read. The gateway returns a lookup proposal or a draft result, plus usage. Evidence adapters return the available payload with timestamps and source references, or an explicit unavailable result. Existing telemetry receives outcome, duration, usage and permitted references, not source content. These are logical components, not new services or databases.
 
 **Candidate detection – user-requested addition, details for discussion.** Periodically compare the current time with the latest applicable pickup-window end plus an assumed grace period, excluding cancelled/completed shipments and those with a reliable pickup confirmation. Mark the result as a *possible* exception, not proven missed pickup; carry source freshness and last-check time, account for time zones, changed appointments and late events, and refresh/remove resolved entries idempotently. Both background tenant scope and user-visible authorization are enforced deterministically. Exact timing, status mapping and list implementation remain open.
 

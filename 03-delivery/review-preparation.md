@@ -7,7 +7,7 @@
 | Time | Show | Point to defend |
 |---|---|---|
 | 0–2 min | Dispatcher and missing-scan example | A missing event is not proof of a missed pickup. |
-| 2–5 min | Architecture diagram | Reuse the platform; make evidence access scoped and read-only. |
+| 2–5 min | Two views of Figure 1 | Show dependencies and trusted boundaries in A; then follow the main path, one lookup loop and the manual handoff in B. |
 | 5–8 min | Compare fixed rules, fixed-order + AI, adaptive + AI | Adaptive retrieval must earn its complexity; synthesis alone is not agency. |
 | 8–11 min | Conflicting evidence, hard cap and human handoff | Source text does not grant authority; no autonomous action. |
 | 11–13 min | Eight future tests and cost example | Explain the adoption rule. State plainly that values are hypothetical and no tests ran. |
