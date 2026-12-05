@@ -10,4 +10,4 @@
 
 **Review example.** The next source can depend on the *content* of an earlier note: a direct carrier answer may suffice, while a carrier reply that points to a dispatcher phone confirmation can make the linked note the next useful read. This is a hypothetical illustration, not an observed advantage or an extra test run. A credible fixed policy with declared stopping remains the comparison.
 
-The [effort and cost figure](../03-delivery/figures/pickup-effort-and-cost.svg) compares all three variants using the same illustrative assumptions. The sensitivity compares B and C at equal quality; runtime and human effort are not interchangeable.
+The [effort and cost figure](../03-delivery/figures/pickup-effort-and-cost.svg) compares three case types. It separates manual reference effort from estimated runtime for B and C; a clear case stops without a model. The sensitivity compares B and C at equal quality without assuming any human time saving.

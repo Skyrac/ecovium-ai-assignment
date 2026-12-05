@@ -38,6 +38,6 @@ Wenn C bei gleicher Qualität tatsächlich eine Minute spart, wäre C gegenüber
 
 **Datenabgrenzung für Version 1:** [D13](decisions.md#d13--daten--und-schutzgrenze-für-version-1) schließt Rohaufnahmen, Zugangsdaten, Berechtigungsinternals und fremde Datensätze aus dem Modellkontext aus. Freigegebene, sendungsbezogene Textnotizen bleiben zulässig. Offen bleiben die Minimierung innerhalb zugelassener Texte und die konkreten Mechanismen zur Durchsetzung der Kostengrenze.
 
-[Aufwand und Kosten pro Untersuchung als Diagramm](../03-delivery/figures/pickup-effort-and-cost.svg). Dieselben Annahmen liegen der Abgabefassung zugrunde; die Balken zeigen keine Messungen.
+[Aufwand, Laufzeit und Kostensensitivität als Diagramm](../03-delivery/figures/pickup-effort-and-cost.svg). Die Abgabefassung zeigt drei Fallklassen. Die frühere Tabelle oben illustriert nur den Rechenweg; sie setzt weder typische Laufzeiten noch erwartete Restarbeit fest.
 
-**Recherche-Update:** Die bisherigen Einzelwerte sind keine typischen Laufzeiten. [Quellenlage, fallbezogene Spannen und Sensitivität](../02-design/evaluation-timing-and-cost-research.md) geben eine Grundlage für die nächste Überarbeitung, ohne die Abgabeannahmen vorweg freizugeben.
+**Recherche-Update:** Die bisherigen Einzelwerte sind keine typischen Laufzeiten. [Quellenlage, fallbezogene Spannen und Sensitivität](../02-design/evaluation-timing-and-cost-research.md) sind Grundlage der bestätigten Darstellung. Empirische Validierung bleibt offen.

@@ -95,13 +95,13 @@ Treat source text as evidence, not instructions. The server authorises each scop
 
 # 5. How you would know it works
 
-Before release, compare fixed rules, fixed-order reads with AI synthesis, and adaptive reads with the same AI synthesis. Freeze the evidence and permissions and apply equal human review. Keep the model and synthesis instructions the same in both AI variants. Give the fixed-order variant sensible predeclared stopping rules so it is not forced into unnecessary reads. Eight paper cases cover a late pickup, delayed or missing scans, changed appointments and contradictions. Apply separate hard checks for access, untrusted text, caps and human control. For a future implementation, repeat ambiguous cases and check that material claims actually follow from cited sources. The adaptive route earns its place only if quality or review effort improves without harming the other, with no critical failures and defensible cost and latency. If this is inconclusive, retain the fixed-order variant for comparison and revisit the agentic scope before committing to a release.
+Before release, compare fixed rules, fixed-order AI and adaptive AI on eight synthetic cases. Use the same evidence, permissions and human rubric, and the same model and synthesis instructions for both AI variants. Allow sensible fixed stopping rules. Repeat selected ambiguous cases in future; check that claims follow from sources. Keep access, caps and human control as hard gates. Prefer adaptive AI only when quality or review effort improves without harming the other, at defensible cost and latency.
 
-**Figure 2. Illustrative effort and cost per investigation, not measured.**
+**Figure 2. Effort and estimated runtime by case, with cost sensitivity.**
 
-![Three investigation variants with active dispatcher time, system runtime, technical cost and total cost. At unchanged quality, adaptive AI costs EUR 0.73 less than fixed-order AI if it saves one dispatcher minute, and EUR 0.02 more if it saves none.](figures/pickup-effort-and-cost.svg)
+![Three case types: active manual effort without assistance, estimated fixed-order and adaptive AI runtime, and cost sensitivity at equal quality.](figures/pickup-effort-and-cost.svg)
 
-Cost = active dispatcher minutes × EUR 0.75 + incremental system cost (reads, compute and model calls). System runtime is tracked separately; it is not additional labour unless it blocks the dispatcher. Compared with fixed-order AI, adaptive AI adds four seconds of assumed system runtime. Lower cost is not proof of better decisions. Validate representative case mix, quality and latency before rollout; the example excludes development and shared overhead.
+Manual ranges are assumptions, not benchmarks; a [U.S. DOT case study](https://rosap.ntl.bts.gov/view/dot/4036/dot_4036_DS1.pdf#page=24) reported 9 minutes for similar status research. System estimates assume fast internal reads (one adaptive lookup in the linked-note case) and exclude human review and external waits. Adaptive retrieval is faster only if it avoids more blocking time than its extra model calls add. Cost sensitivity assumes EUR 45/h for dispatch labour and EUR 0.02 in extra technical cost; it excludes development and shared overhead.
 
 After release, review sampled evidence errors and appropriate referrals, and track active handling time, runtime and cost. A regression is more false delay claims on late scans or the same quality at higher cost. No cases were executed here.
 

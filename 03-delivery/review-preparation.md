@@ -29,5 +29,5 @@
 
 ## Defend the agent and its economics
 - Point to the next permitted lookup, not the summary: a clear carrier reply may end the search; a reply that points to a phone confirmation may justify reading the linked note. The fixed-order AI comparator gets the same model, evidence permissions, reviewer and sensible stop rules.
-- Read the cost example as two conditional outcomes: if one human minute really is saved at equal quality, EUR 0.73 less per case at the assumed rates; without that time gain, EUR 0.02 more and four seconds slower. No observed savings, vendor prices or representative case frequencies are claimed.
+- Read the cost example as two conditional outcomes: if one human minute really is saved at equal quality, EUR 0.73 less per case at the assumed rates; without that time gain, EUR 0.02 more at the assumed technical premium. Do not equate manual reference effort with the remaining human review time in B or C. Explain that adaptive routing is only faster if it removes enough delay from the critical path; there is no fixed runtime premium across all cases. No observed savings, vendor prices or representative case frequencies are claimed.
 - The PDF requires **at most**, not exactly, five pages plus diagrams. Prioritise arguments and evidence over padding.

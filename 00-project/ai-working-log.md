@@ -363,3 +363,7 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 ## 038 – Architektur in Struktur- und Ablaufsicht präzisiert (05.12.2026)
 - Menschliche Vorgabe: Architektur als UML-Aktivitätsdiagramm und Komponentendiagramm verständlicher machen.
 - Tool: ChatGPT/Dot (Sam). Zweck: Beide Sichten in den Projektentwurf und als gemeinsame Architekturabbildung in die englische Prüffassung aufnehmen. Verantwortlichkeiten, Schnittstellen und Fehlerpfade sichtbar gemacht; keine Implementierung oder Tests.
+
+## 039 – Zeit- und Kostenvergleich nach Falltypen (05.12.2026)
+- Tool: ChatGPT/Dot (Sam). Der Nutzer hinterfragte die optimistischen Zeitannahmen und beauftragte die Recherche. Veröffentlichte Analogfälle, technisch bedingte Wartezeiten und modellierte Spannen wurden getrennt; die Darstellung in drei Fällen wurde bestätigt.
+- Die Abgabegrafik unterscheidet manuelle Referenzzeit, Systemlaufzeit und Kostensensitivität. Keine Testfälle ausgeführt, keine Produktionswerte oder Einsparungen als gemessen dargestellt.

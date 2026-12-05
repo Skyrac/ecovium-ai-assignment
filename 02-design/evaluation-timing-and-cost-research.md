@@ -1,6 +1,6 @@
 # Zeit- und Kostenannahmen: Quellenlage und Fallvergleich
 
-**Recherche- und Modellierungsstand: 5. Dezember 2026. Keine Testausführung.** Dieses Dokument enthält Anhaltspunkte aus ähnlichen Arbeitsabläufen und konservative Modellannahmen, keine ecovium-Messwerte, Anbieterpreise, SLA oder Release-Grenzen. Die bisherige Grafik ist ein einzelnes Rechenbeispiel, keine typische Fallzeit. Die hier vorgeschlagenen Spannen sind Gesprächsgrundlage und noch nicht als Abgabewerte bestätigt.
+**Recherche- und Modellierungsstand: 5. Dezember 2026. Keine Testausführung.** Dieses Dokument enthält Anhaltspunkte aus ähnlichen Arbeitsabläufen und konservative Modellannahmen, keine ecovium-Messwerte, Anbieterpreise, SLA oder Release-Grenzen. Die Einzelwerte der früheren Grafik waren nur ein Rechenbeispiel. Die Abgabe zeigt jetzt drei Modellfälle mit Bandbreiten und eine davon getrennte Kostensensitivität; Fabian hat diese Darstellungsform bestätigt.
 
 ## Was die Quellen stützen
 
