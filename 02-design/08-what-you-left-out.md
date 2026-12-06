@@ -2,6 +2,9 @@
 
 **Confirmed scope direction; the second step depends on findings from a future first version.**
 
+
+The first proof of concept is meant to test the incremental value of adaptive source selection, not validate a fully elaborated platform. Compare grounded decision quality and dispatcher review effort at acceptable time and cost. A gain in one must not come at the expense of the other. If there is no credible benefit over fixed-order AI, keep the simpler approach rather than design more features. The items below are documented for later, not specified for or included in the initial test.
+
 - No automated contact, changes to shipments or rebooking. Keep the dispatcher responsible.
 - No recording or generating new transcripts, unrestricted search, or autonomous collection of missing information in v1. Reading existing approved notes and text transcripts is in scope.
 - No new identity or gateway infrastructure, multi-agent orchestration, or standalone prompt-injection detector. Put access, read-only tools and limits outside the model.

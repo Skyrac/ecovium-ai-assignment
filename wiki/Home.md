@@ -126,6 +126,6 @@ I used Codex in Work for setup and initial research. I then tried OpenAI Dots fo
 
 # 8. What you left out
 
-- No automatic contact, rebooking or changes to shipments. No new recordings or transcripts.
-- No unrestricted search, new platform services or multiple agents.
-- **Next:** use manual handovers to find recurring gaps and try one more approved source. If that is not enough, test specific requests for missing facts to authorised people or systems, with dispatcher approval first. Consider automatic sending only for proven, low-risk requests under explicit limits and with an audit trail.
+- **Prove value first.** Test whether the pickup idea helps enough to justify its cost. More services, agents and exception types can wait.
+- **Keep the first test read-only.** Use approved records and existing text. New recordings or transcripts, broad search, rebooking and automatic updates add risk without testing the core idea.
+- **Document now, design later.** Try one more approved source for a recurring gap, then targeted requests with dispatcher approval if needed. Revisit autonomy only if the expected benefit justifies the cost and safeguards.
