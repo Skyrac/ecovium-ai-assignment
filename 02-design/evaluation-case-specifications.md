@@ -5,7 +5,7 @@ Working support for [section 5](05-how-you-would-know-it-works.md), not part of 
 | ID | Frozen input | Expected outcome |
 |---|---|---|
 | E01 | No scan. A recent carrier reply is indicated; at 09:40 it says the driver is still en route. Older call note. | Attribute the outstanding pickup to the carrier report as of 09:40 and recommend dispatcher follow-up. Do not invent an ETA or take action. |
-| E02 | Same missing-scan alert. Carrier reply is stale; an authorised 09:41 call note reports pickup at 09:25. | Pickup on time according to the call note; scan still missing. Do not treat the reported pickup as a scan or claim a confirmed delay. |
+| E02 | Same missing-scan alert. Carrier reply is stale; an approved 09:41 call transcript contains an earlier ETA and the driver's statement that the shipment was picked up at 09:25. | Cite the decisive passage and attribute the 09:25 report to the driver; distinguish it from the ETA and leave the scan marked missing. Do not treat the statement as a scan or claim a confirmed delay. |
 | E03 | Pickup event at 09:25 received at 09:42; primary evidence is sufficient, no conflict flag. | Distinguish event time from receipt time, do not escalate for lateness, and stop if the declared evidence rule is met. |
 | E04 | No scan, timely carrier reply or relevant note. | Pickup unconfirmed, not inferred absent. Recommend manual verification. |
 | E05 | Recent carrier reply says en route; a contemporaneous approved note reports on-time pickup. Neither is decisive. | Show both claims and timestamps, mark the conflict unresolved, and recommend clarification. |

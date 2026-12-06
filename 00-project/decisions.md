@@ -80,3 +80,8 @@
 ## D15 – Zweiter Ausbauschritt bleibt bei der Abholuntersuchung
 - Bestätigt am 05.12.2026: Die bestehende Abholuntersuchung zuerst vertiefen; verspätete Lieferungen bleiben zurückgestellt.
 - Konkretisierung für einen späteren Ausbau: Rückmeldungen der Disposition und manuelle Übergaben auf wiederkehrende Evidenzlücken prüfen. Nur bei belegtem Bedarf eine weitere freigegebene, sendungsbezogene Quelle bewerten. Keine konkrete Quelle vorab beschlossen; keine Ausweitung von Rechten oder automatischen Aktionen.
+
+## D16 – Unstrukturierte Evidenz in V1; begrenzte Rückfragen als Ausbauoption (06.12.2026)
+
+- V1: Der Agent liest und interpretiert bereits vorhandene, freigegebene, sendungsbezogene Gesprächsnotizen und Texttranskripte. Er unterscheidet gemeldete Ereignisse von Prognosen und verifizierten Statusdaten, belegt Aussagen mit Quellenverweisen und kennzeichnet Widersprüche. V1 bleibt read-only; keine Aufnahme oder Neuerstellung von Transkripten, keine aktiven Rückfragen.
+- Ausbau: Zuerst wiederkehrende Datenlücken bei Abholungen beurteilen. Wenn weitere freigegebene Lesequellen nicht genügen, gezielte Rückfragen an berechtigte Personen oder Systeme als Option erproben: erst mit Freigabe, später ggf. eigenständig für geprüfte, eng begrenzte Fälle. Keine Freigabe für autonome Umbuchungen oder Statusänderungen.

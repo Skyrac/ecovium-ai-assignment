@@ -1,8 +1,8 @@
 # 1. The feature
 
-A dispatcher investigating a possible late pickup needs to distinguish an actual delay from a late scan, a changed appointment or missing evidence. A deterministic job lists candidates; the dispatcher selects one shipment. The feature reads approved shipment-linked evidence, explains the state with sources and offers one next step. The dispatcher alone decides what to do. This is a product hypothesis, not a validated customer finding. The expected benefit is less manual searching and fewer unnecessary escalations, not earlier pickups by itself.
+A deterministic job flags potentially late pickups. For one selected shipment, the agent combines structured records with approved notes or existing transcripts to distinguish a real delay from a late scan, a reschedule or missing evidence. It cites sources and proposes one next step; the dispatcher decides. Less searching and fewer unnecessary escalations are hypotheses, not validated findings.
 
-We chose pickup triage over missing proof of delivery, which depends more on document availability, and freight invoice review, which would add tariff and billing-rule scope. Pickup triage offers one time-sensitive operational decision, a small source set and a credible fixed-order baseline.
+We chose pickups over missing proof of delivery (document availability) and freight invoice review (billing rules): one time-sensitive decision, a small source set and a credible fixed-order baseline.
 
 # 2. Architecture
 
@@ -81,15 +81,15 @@ flowchart TB
 | Detect possible delay | Deterministic: compare the latest pickup window and known events | No model authority. Late data can create a false alert; show freshness and refresh the candidate. |
 | Establish scope and read primary evidence | Deterministic: derive tenant and shipment from trusted context | No authority to change scope. Deny unauthorised reads; surface unavailable evidence. |
 | Choose an optional source or stop | Agentic: the next useful evidence depends on the case | May request an allowed read or stop; never change scope or exceed limits. Reject invalid requests and hand off when blocked. |
-| Interpret and recommend | AI-assisted synthesis: notes can be ambiguous | May cite sources and suggest one action, never execute it. Flag uncertainty or ask for manual verification rather than invent evidence. |
+| Interpret and recommend | AI-assisted synthesis: distinguish reported events, forecasts and uncertainty in unstructured text | May cite sources and suggest one action, never execute it. Flag uncertainty or ask for manual verification rather than invent evidence. |
 | Validate and show result | Deterministic: check format and evidence references | Reject invalid references or schema. A valid reference does not prove a claim. |
 | Review and act | Human: own the operational decision | No model authority. The dispatcher can reject the recommendation and investigate manually. |
 
-**What the agent adds.** If the primary event already proves an on-time pickup, neither AI variant needs optional reads. Otherwise, a carrier reply saying the driver is still en route may be enough to recommend follow-up; a reply referring to a dispatcher phone confirmation instead makes the approved call note the useful next read. The model chooses that next read or stops based on the content, not a fixed sequence. The summary alone is not the agentic step. If simple predeclared routing and stopping cover these patterns, prefer that simpler policy.
+**What the agent adds.** If the primary event already proves an on-time pickup, neither AI variant needs optional reads. Otherwise, a carrier reply saying the driver is still en route may be enough to recommend follow-up; a reply referring to a phone confirmation instead makes the linked transcript the useful next read. “Collected at 09:25” is a reported event, not a scan or an ETA. The model chooses that next read or stops based on the content, not a fixed sequence. The summary alone is not the agentic step. If simple predeclared routing and stopping cover these patterns, prefer that simpler policy.
 
 # 4. Data, safety and cost
 
-Use current appointment and relevant history, pickup events with event and receipt times, and approved shipment-linked carrier notes and conversation notes. Raw recordings, unrelated records, credentials and access internals stay out of the model context. We assume a permitted gateway route with no storage or training on submitted content; this is not a compliance claim about ecovium.
+Use current appointment and relevant history, pickup events with event and receipt times, and approved shipment-linked carrier messages, conversation notes and existing text transcripts. Raw recordings, unrelated records, credentials and access internals stay out of the model context. We assume a permitted gateway route with no storage or training on submitted content; this is not a compliance claim about ecovium.
 
 Treat source text as evidence, not instructions. The server authorises each scoped read and only exposes read-only tools; safety cannot rely on detecting manipulative text. Enforce configurable limits for cost, source and model calls, and active runtime. The dispatcher can grant a bounded exception below an overall hard cap, after seeing progress and the latest available interim result. Bound retries, distinguish approval waiting from active runtime, and hand off at the cap. As a design assumption, admit a model call only if a conservative cost bound fits the remaining budget and reconcile actual gateway usage afterwards. If a safe bound is unavailable, stop and hand over rather than issue another call. Log access and source-version references, not sensitive content. An attributed manual note is session-only.
 
@@ -104,7 +104,7 @@ Manual ranges are assumptions, not benchmarks; a [U.S. DOT case study](https://r
 **Before release.** Compare A (fixed rules), B (fixed-order AI) and C (adaptive AI) on the same frozen inputs, permissions and human review rubric. B and C use the same model and synthesis instructions. Give B sensible stopping rules and repeat ambiguous cases to check variability. The eight scenarios below are specifications; none was run.
 
 - **Structured controls (E03, E06–E08):** A late-arriving scan is not a late pickup; a confirmed pickup overrides an old delay forecast; an authorised reschedule changes the deadline; a completed late pickup should not be chased. **Hypothesis:** rules already suffice; an optional model call adds no value.
-- **Evidence in different sources (E01–E02):** A recent carrier message may establish that the driver is still en route; an approved call note may instead report an on-time pickup despite a missing scan. Cite the decisive source. **Hypothesis:** adaptive retrieval helps only if it avoids irrelevant reads or human rework that B could not avoid with its declared rules.
+- **Evidence in different sources (E01–E02):** A recent carrier message may establish that the driver is still en route; an approved call transcript may instead report an on-time pickup despite a missing scan. Cite the report, not a nonexistent scan. **Hypothesis:** adaptive retrieval helps only if it avoids irrelevant reads or human rework that B could not avoid with its declared rules.
 - **Insufficient evidence (E04–E05):** No confirmation is not proof of failure; conflicting current evidence must remain unresolved. **Hypothesis:** the workflow preserves appropriate uncertainty and hands off rather than creating false confidence.
 
 **Adoption rule.** Grade whether claims follow from sources, the next action is appropriate and manual referrals occur when needed. Compare B and C on grounded decision quality and active review/rework. C must improve one without worsening the other, with acceptable latency and cost. Wrong-scope reads, tool actions prompted by source text, hard-cap breaches or any autonomous operational action are release blockers. If C shows no clear benefit, retain B for comparison and revisit the agentic scope.
@@ -121,15 +121,15 @@ ChatGPT supported discovery and challenged options. Codex in Work kept the proje
 
 **Two verbatim prompts (original German):**
 
-> Wir können noch ergänzen dass deterministisch geprüft wird, welche Sendungen verspätet sind (sollte über einfachen backend job mit date vergleich möglich sein?), sodass die Disponentin bereits eine Vorschlagsliste mit möglicherweise verspäteten Lieferungen erhält.
+> Neben der Auswahl der Quellen sollen auch Handlungsvorschläge abgeleitet werden und eine Zusammenfassung der Erkenntnisse
 
 > Die Fälle sollen nur als Test dienen, nicht aktiv ausgeführt werden. Wir treffen Annahmen wie lange ein Disponent benötigt und wie lange der Agent brauchen würde inkl. Kosten für beide Vorgänge usw.
 
-**Wrong output and response.** The assistant suggested two trial runs and a measured time threshold. Fabian clarified that the cases are paper specifications for this assignment. We rejected the trial runs and the measured threshold, retained the cases as future test criteria and used explicit time and cost assumptions instead. No comparative result was measured. “Deliveries” in the first prompt was subsequently corrected by Fabian to “pickups”; the quote is unchanged.
+**Wrong output and response.** The assistant suggested two trial runs and a measured time threshold. Fabian clarified that the cases are paper specifications for this assignment. We rejected the trial runs and the measured threshold, retained the cases as future test criteria and used explicit time and cost assumptions instead. No comparative result was measured.
 
 # 8. What you left out
 
 - No automated contact, changes to shipments or rebooking. Keep the dispatcher responsible.
-- No call recording/transcription, unrestricted search, or autonomous collection of missing information. Use only already available, approved shipment-linked text.
+- No recording or generating new transcripts, unrestricted search, or autonomous collection of missing information in v1.
 - No new identity or gateway infrastructure, multi-agent orchestration, or standalone prompt-injection detector. Put access, read-only tools and limits outside the model.
-- **Second step:** improve pickup investigations before expanding to deliveries. Use dispatcher feedback and sampled manual handoffs to identify what evidence is missing. If one recurring gap warrants it, evaluate one additional authorised, shipment-linked source against the existing workflow. Preserve read-only access, the same hard caps and dispatcher ownership.
+- **Next: improve pickup investigations.** Use manual handoffs to identify recurring gaps and test one additional approved read-only source first. If gaps persist, pilot bounded outreach: draft one targeted request for a missing fact to an authorised person or system, with dispatcher approval initially. Consider autonomous sending only for validated, low-risk requests under explicit policy, with minimal disclosure, rate limits, audit and timeout-to-handoff. No shipment changes.

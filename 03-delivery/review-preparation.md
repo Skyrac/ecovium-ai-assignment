@@ -18,12 +18,12 @@
 - **Why not rules only?** Rules handle detection and often straightforward cases well. Use B vs C to isolate adaptive source selection on ambiguous cases. Prefer simpler B when C adds no clear value and revisit the agentic feature scope before building.
 - **What can be cut first?** Reduce source types and UI polish. Do not remove tenant enforcement, evidence provenance, limits or the human decision.
 - **What went wrong with AI?** It proposed measured trials. Fabian narrowed the task to specifications and cost assumptions, and the draft was corrected.
-- **Where is the main residual risk?** A cited source can be stale or incorrectly interpreted, and full eligible notes may contain unnecessary text. Keep review and minimisation explicit; never claim reliable attack detection.
+- **Where is the main residual risk?** A cited source can be stale or incorrectly interpreted, and eligible notes and transcripts may contain unnecessary text. Keep review and minimisation explicit; never claim reliable attack detection.
 
 ## Before handoff
 
 - The v1 data boundary, team plan and hypothetical demo (clear evidence and a conflicting-source handoff) are confirmed. The agreed second increment improves pickup investigations before extending to deliveries. The interview walkthrough presents the design; do not imply a functioning demo exists.
-- Verify eight exact headings, English prose and diagram rendering. Check at most five text pages plus diagrams in the selected export; the Markdown draft has not been paginated.
+- Verify eight exact headings, English prose and diagram rendering. Check the selected export against the five-page limit plus diagrams.
 - Keep the two original AI prompts and relevant conversations ready. Verify the recipient and review slot from the invitation; do not assume them from the document.
 - Do not send until Fabian reviews the exact document and authorises the send.
 
@@ -31,3 +31,5 @@
 - Point to the next permitted lookup, not the summary: a clear carrier reply may end the search; a reply that points to a phone confirmation may justify reading the linked note. The fixed-order AI comparator gets the same model, evidence permissions, reviewer and sensible stop rules.
 - Read the cost example as two conditional outcomes: if one human minute really is saved at equal quality, EUR 0.73 less per case at the assumed rates; without that time gain, EUR 0.02 more at the assumed technical premium. Do not equate manual reference effort with the remaining human review time in B or C. Explain that adaptive routing is only faster if it removes enough delay from the critical path; there is no fixed runtime premium across all cases. No observed savings, vendor prices or representative case frequencies are claimed.
 - The PDF requires **at most**, not exactly, five pages plus diagrams. Prioritise arguments and evidence over padding.
+
+**Clarifying without guessing:** An existing, approved transcript can distinguish a driver's report of a completed pickup from an ETA. V1 cites the passage and hands off if the gap remains. A later pilot might send one narrowly scoped request to an authorised person or system, first with dispatcher approval and only later autonomously within validated policy. This is a roadmap option, not part of the demo.
