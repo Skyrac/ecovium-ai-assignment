@@ -27,3 +27,7 @@ E01–E02 ask whether source choice responds to useful freshness cues. If simple
 | Operational action | The dispatcher decides; no workflow sends messages, rebooks, or changes records. |
 
 A future review compares required evidence, stated uncertainty and the proposed action. A citation alone does not establish that the claim is supported. Track critical errors separately so they cannot disappear in aggregate quality. No release thresholds or empirical results are asserted.
+
+### Content-controlled comparison
+
+Use the same frozen source availability, types and timestamps in two versions of an optional-source case. In one, the latest carrier message is sufficient to support a next step. In the other, the message explicitly refers to an approved call transcript with the relevant claim. Give fixed-order AI fair stopping and a declared retrieval policy; compare adjudicated grounding, unnecessary reads, active review time and cost. The added variant is a paper specification only.

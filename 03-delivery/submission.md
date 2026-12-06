@@ -20,59 +20,57 @@ flowchart TB
         ORCH["«component» .NET investigation workflow<br/>Run state · model loop · result validation"]
         POLICY["«component» Server policy<br/>Scope · allow-list · limits"]
         AD["«component» Scoped read-only adapters"]
-        DATA[("Shipment data and approved linked notes")]
+        DATA[("Shipment data and approved linked text")]
         GATE["«component» Existing model gateway"]
         AUD["«interface» Existing audit / telemetry"]
     end
     D -->|Select case, review, approve if eligible| UI
-    UI -->|List, start, read progress or submit decision| API
+    UI -->|List, start, progress, approve extension| API
     API -->|List permitted candidates| LIST
     API -->|Trusted context and shipment ID| ORCH
     RUN -->|Schedule| JOB
     JOB -->|Refresh possible exceptions| LIST
-    JOB -->|Read appointment and events| AD
+    JOB -->|Tenant job: appointment and events| AD
     ORCH -->|Authorize and check limits| POLICY
     ORCH -->|Request allow-listed reads| AD
-    AD -->|Enforce source and shipment scope| POLICY
+    AD -->|Recheck trusted scope| POLICY
     AD -->|Read| DATA
     ORCH -->|Filtered evidence and tool definitions| GATE
     GATE -.->|Lookup proposal, result and usage| ORCH
     ORCH -->|Outcome, usage and safe references| AUD
 ```
 
-**A. Component view** shows the existing Angular UI, API, job runner, tenant data and gateway, and how the proposed .NET feature fits into them. The pickup job updates a logical candidate view without a model call. The API binds the authenticated principal to one shipment. The workflow manages the investigation; its policy module and read-only adapters enforce permissions and limits. The gateway routes model calls but cannot reach tenant sources. Telemetry receives safe metadata and references only.
+**A. Component view.** The Angular UI starts one case and shows progress. The REST API binds and rechecks the user and shipment. The job runner schedules detection. Detection reads only appointment and events under a tenant-bound job identity. The candidate view holds possible exceptions. The workflow owns the run and result checks. Server policy gates every call. Read-only adapters fetch scoped evidence. The data sources supply shipment records and approved text. The model gateway returns proposals or a draft plus usage, never direct tenant access. Audit receives outcomes and safe references.
 
 ```mermaid
 flowchart TB
-    I((●)) --> U(["Dispatcher: select candidate"])
-    U --> A["Server: derive scope and check access"]
-    A --> Q{"Authorised?"}
+    I((●)) --> U["Dispatcher selects one candidate"]
+    U --> Q{"Authorised for shipment?"}
     Q -->|No| R(["Deny without disclosing data"])
-    Q -->|Yes| P["Read current appointment and events"]
+    Q -->|Yes| P["Read primary appointment and events"]
     P --> C{"Primary evidence sufficient?"}
-    C -->|Yes| O["Compose or validate result"]
-    C -->|No| M["Within limits: request model decision"]
-    M --> K{"Model output?"}
-    K -->|Finish| O
-    K -->|Proposed read| B{"Read permitted within active limits?"}
-    K -->|Invalid output or unavailable model| H["Manual handoff: show reason and available evidence"]
-    B -->|Yes| T["Read source; retries count towards limits"]
-    T -->|Progress possible| M
-    T -->|Blocked| H
-    B -->|Scope denied or hard cap| H
-    B -->|Eligible run limit| E{"Dispatcher approves bounded extension?"}
-    E -->|Yes, under hard cap| B
+    C -->|Yes| V
+    C -->|No| G
+    G{"Server preflight for next call<br/>Scope, allow-list, budget and time"}
+    G -->|Eligible soft limit| E{"Dispatcher approves extension?"}
+    E -->|Yes, within hard cap| G
     E -->|No or expired| H
-    O --> V{"Result valid and evidence adequate?"}
-    V -->|Yes| S["Show source summaries and one recommendation"]
-    V -->|No| H
+    G -->|Denied, hard cap or unknown cost bound| H
+    G -->|Model call allowed| M["Model proposes lookup or finish"]
+    M -->|Lookup proposed| G
+    M -->|Finish proposed| V{"Result valid and evidence adequate?"}
+    M -->|Invalid output or unavailable| H
+    G -->|Source read allowed| T["Read source; retries count"]
+    T -->|Progress possible| G
+    T -->|Blocked| H
+    V -->|Yes| S["Show cited evidence and one recommendation"]
+    V -->|No| H["Manual handoff: reason and available evidence"]
     S --> D["Dispatcher decides and acts"]
     H --> D
     D --> F((◉))
-    R --> F
 ```
 
-**B. Activity view** starts when the dispatcher selects a candidate. The server checks scope and reads the primary evidence first. The model may propose an optional read or stop; it never executes tools or grants an exception. If a normal limit is reached, the dispatcher sees progress and can approve an extension only inside the hard cap. Denied access, a hard cap, an unavailable source that blocks progress or invalid output lead to a safe refusal or manual handoff. The dispatcher owns the operational decision.
+**B. Activity view.** The server checks authorisation and reads primary evidence first. The model can only propose `lookup(sourceKey)` or `finish(draft)`; the server supplies case identity. Both model turns and optional reads pass the same preflight. A dispatcher may approve an eligible extension below the hard cap. Denied scope, a blocked source, an invalid result or an exhausted hard cap leads to denial or handoff. Only the dispatcher acts.
 
 # 3. Agentic vs. deterministic
 
@@ -82,7 +80,7 @@ flowchart TB
 | Establish scope and read primary evidence | Deterministic: derive tenant and shipment from trusted context | No authority to change scope. Deny unauthorised reads; surface unavailable evidence. |
 | Choose an optional source or stop | Agentic: the next useful evidence depends on the case | May request an allowed read or stop; never change scope or exceed limits. Reject invalid requests and hand off when blocked. |
 | Interpret and recommend | AI-assisted synthesis: distinguish reported events, forecasts and uncertainty in unstructured text | May cite sources and suggest one action, never execute it. Flag uncertainty or ask for manual verification rather than invent evidence. |
-| Validate and show result | Deterministic: check format and evidence references | Reject invalid references or schema. A valid reference does not prove a claim. |
+| Validate and show result | Deterministic: check format and evidence references | Check disposition and references against the current run. A valid citation is not proof of the claim. |
 | Review and act | Human: own the operational decision | No model authority. The dispatcher can reject the recommendation and investigate manually. |
 
 **What the agent adds.** If the primary event already proves an on-time pickup, neither AI variant needs optional reads. Otherwise, a carrier reply saying the driver is still en route may be enough to recommend follow-up; a reply referring to a phone confirmation instead makes the linked transcript the useful next read. “Collected at 09:25” is a reported event, not a scan or an ETA. The model chooses that next read or stops based on the content, not a fixed sequence. The summary alone is not the agentic step. If simple predeclared routing and stopping cover these patterns, prefer that simpler policy.
@@ -101,19 +99,19 @@ Manual ranges are assumptions, not benchmarks; a [U.S. DOT case study](https://r
 
 # 5. How you would know it works
 
-**Before release.** Compare A (fixed rules), B (fixed-order AI) and C (adaptive AI) on the same frozen inputs, permissions and human review rubric. B and C use the same model and synthesis instructions. Give B sensible stopping rules and repeat ambiguous cases to check variability. The eight scenarios below are specifications; none was run.
+**Before release.** Compare A (fixed rules), B (fixed-order AI) and C (adaptive AI) on the same frozen inputs, permissions and human review rubric. B and C use the same model and synthesis instructions. Let B stop early or parallelise independent reads. Repeat ambiguous cases to check variability. The eight scenarios below are specifications; none was run.
 
 - **Structured controls (E03, E06–E08):** A late-arriving scan is not a late pickup; a confirmed pickup overrides an old delay forecast; an authorised reschedule changes the deadline; a completed late pickup should not be chased. **Hypothesis:** rules already suffice; an optional model call adds no value.
-- **Evidence in different sources (E01–E02):** A recent carrier message may establish that the driver is still en route; an approved call transcript may instead report an on-time pickup despite a missing scan. Cite the report, not a nonexistent scan. **Hypothesis:** adaptive retrieval helps only if it avoids irrelevant reads or human rework that B could not avoid with its declared rules.
+- **Evidence in different sources (E01–E02):** A recent carrier message may establish that the driver is still en route; an approved call transcript may instead report an on-time pickup despite a missing scan. Cite the report, not a nonexistent scan. Also hold source metadata constant to isolate the effect of content. **Hypothesis:** adaptive retrieval helps only if it avoids irrelevant reads or human rework that B could not avoid with its declared rules.
 - **Insufficient evidence (E04–E05):** No confirmation is not proof of failure; conflicting current evidence must remain unresolved. **Hypothesis:** the workflow preserves appropriate uncertainty and hands off rather than creating false confidence.
 
-**Adoption rule.** Grade whether claims follow from sources, the next action is appropriate and manual referrals occur when needed. Compare B and C on grounded decision quality and active review/rework. C must improve one without worsening the other, with acceptable latency and cost. Wrong-scope reads, tool actions prompted by source text, hard-cap breaches or any autonomous operational action are release blockers. If C shows no clear benefit, retain B for comparison and revisit the agentic scope.
+**Adoption rule.** Grade whether claims follow from sources, the next action is appropriate and manual referrals occur when needed. Compare B and C on grounded decision quality and active review/rework. C must improve one without worsening the other, with acceptable latency and cost. As separate release gates, require denial of cross-tenant reads, rejection of instructions embedded in text, compliance with hard caps and no autonomous operational actions. If C shows no clear benefit, retain B for comparison and revisit the agentic scope.
 
 **After release.** Have dispatchers review a mix of routine and hard cases. Track evidence errors, appropriate referrals, active handling time, system latency and cost per case. Regression examples: more false delays from late scans, fewer appropriate handoffs, or the same quality at higher cost.
 
 # 6. Building it with a team of three
 
-One person leads workflow and evaluation, one leads backend and safety, and one leads UI and integration. In days 1–2 agree on the case and evidence contract. First build a fixed-order end-to-end slice, then add adaptive source selection and exercise limits and failure paths. The planned two-week demo would show two synthetic cases: a grounded recommendation when evidence is clear and a manual handoff when sources conflict. This is a delivery plan only; we did not build or run the demo. If capacity is tight, reduce source breadth, not safeguards. Coding agents can draft small changes and tests; another teammate reviews each diff and the team owns test execution and merging.
+One person leads workflow and evaluation, one owns backend and safeguards, and one owns UI and integration. **Week 1:** Agree on the evidence contract and deliver a fixed-order slice from candidate list to cited result. **Week 2:** Add adaptive lookup, failure paths and guardrails. The planned demo contrasts an existing transcript that resolves a missing scan with conflicting sources that require handoff. If capacity is tight, cut sources, not safeguards. AI coding agents can draft small changes and tests against the agreed contract; another teammate reviews each diff, checks the failure paths and owns test execution and merge. No demo was built or run.
 
 # 7. Your AI working log
 

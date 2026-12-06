@@ -7,7 +7,7 @@
 | Time | Show | Point to defend |
 |---|---|---|
 | 0–2 min | Dispatcher and missing-scan example | A missing event is not proof of a missed pickup. |
-| 2–5 min | Two views of Figure 1 | Show dependencies and trusted boundaries in A; then follow the main path, one lookup loop and the manual handoff in B. |
+| 2–5 min | Two views of Figure 1 | Show dependencies and trusted identities in A; then follow the shared budget preflight, one lookup loop and the manual handoff in B. |
 | 5–8 min | Compare fixed rules, fixed-order + AI, adaptive + AI | Adaptive retrieval must earn its complexity; synthesis alone is not agency. |
 | 8–11 min | Conflicting evidence, hard cap and human handoff | Source text does not grant authority; no autonomous action. |
 | 11–13 min | Chapter 4 assumptions, chapter 5 hypotheses | Distinguish the cost sensitivity from the planned validation of synthetic cases. Apply the adoption rule; no tests ran. |
@@ -23,7 +23,7 @@
 ## Before handoff
 
 - The v1 data boundary, team plan and hypothetical demo (clear evidence and a conflicting-source handoff) are confirmed. The agreed second increment improves pickup investigations before extending to deliveries. The interview walkthrough presents the design; do not imply a functioning demo exists.
-- Verify eight exact headings, English prose and diagram rendering. Check the selected export against the five-page limit plus diagrams.
+- The [five-page English PDF](Ecovium-AI-Engineer-Technical-Assignment.pdf) was checked against the heading, diagram and length requirements. Recheck after further content changes.
 - Keep the two original AI prompts and relevant conversations ready. Verify the recipient and review slot from the invitation; do not assume them from the document.
 - Do not send until Fabian reviews the exact document and authorises the send.
 
