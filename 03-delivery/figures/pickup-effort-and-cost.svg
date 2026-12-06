@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
 <svg width="495" height="176" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 176" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
-	<title>Illustrative pickup investigation effort and runtime by case type</title>
-	<desc>Three planning scenarios compare manual reference effort with estimated fixed and adaptive system runtimes. Cost sensitivity is conditional on equal quality.</desc>
+	<title>...</title>
+	<desc>...</desc>
 	<clipPath id="clip">
 		<rect x="0" y="0" width="495" height="176"/>
 	</clipPath>
@@ -64,13 +67,13 @@
 			<text x="331.9412" y="54" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(27%,34%,45%); stroke:none;" transform="translate(0,108) scale(1,-1)">20</text>
 			<text x="379.9412" y="54" style="font-family: Helvetica; font-size: 7.3px;fill: rgb(27%,34%,45%); stroke:none;" transform="translate(0,108) scale(1,-1)">30</text>
 			<path d="M 8,49 L 487,49 Z" style="stroke: rgb(83%,87%,91%); stroke-linecap: butt; stroke-width: 0.7;"/>
-			<text x="12" y="38" style="font-family: Helvetica-Bold; font-size: 8.4px;fill: rgb(27%,34%,45%); stroke:none;" transform="translate(0,76) scale(1,-1)">COST PER CASE: ADAPTIVE VS FIXED AI  |  EQUAL QUALITY</text>
+			<text x="12" y="38" style="font-family: Helvetica-Bold; font-size: 8.4px;fill: rgb(27%,34%,45%); stroke:none;" transform="translate(0,76) scale(1,-1)">EXTRA COST PER CASE BEFORE REVIEW SAVINGS</text>
 			<rect x="9" y="7" width="232" height="25" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
 			<rect x="250" y="7" width="235" height="25" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 0.5; fill: rgb(94%,96%,98%); fill-rule: evenodd;"/>
-			<text x="18" y="20" style="font-family: Helvetica-Bold; font-size: 9.8px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,40) scale(1,-1)">EUR 0.73 lower</text>
-			<text x="18" y="11" style="font-family: Helvetica; font-size: 7.6px;fill: rgb(9%,16%,26%); stroke:none;" transform="translate(0,22) scale(1,-1)">if the dispatcher saves one minute</text>
-			<text x="259" y="20" style="font-family: Helvetica-Bold; font-size: 9.8px;fill: rgb(9%,16%,26%); stroke:none;" transform="translate(0,40) scale(1,-1)">EUR 0.02 higher</text>
-			<text x="259" y="11" style="font-family: Helvetica; font-size: 7.6px;fill: rgb(9%,16%,26%); stroke:none;" transform="translate(0,22) scale(1,-1)">if the dispatcher saves no time</text>
+			<text x="18" y="20" style="font-family: Helvetica-Bold; font-size: 9.8px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,40) scale(1,-1)">EUR 0.02 more</text>
+			<text x="18" y="11" style="font-family: Helvetica; font-size: 7.6px;fill: rgb(9%,16%,26%); stroke:none;" transform="translate(0,22) scale(1,-1)">if no extra wait blocks the dispatcher</text>
+			<text x="259" y="20" style="font-family: Helvetica-Bold; font-size: 9.8px;fill: rgb(9%,16%,26%); stroke:none;" transform="translate(0,40) scale(1,-1)">About EUR 0.15 more</text>
+			<text x="259" y="11" style="font-family: Helvetica; font-size: 7.6px;fill: rgb(9%,16%,26%); stroke:none;" transform="translate(0,22) scale(1,-1)">if the dispatcher is blocked 10 seconds longer</text>
 		</g>
 	</g>
 </svg>

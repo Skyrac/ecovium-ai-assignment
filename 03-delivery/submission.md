@@ -1,112 +1,103 @@
 # 1. The feature
 
-**A missing scan is not the same as a missed pickup.** If a shipment was due to be picked up by 09:30 and there is no scan at 09:45, the dispatcher still has to find out what happened. The driver might be late, the pickup window might have changed, or the pickup might have happened without a timely scan.
+**A missing scan is not the same as a missed pickup.** If the pickup was due at 09:30 and no scan has arrived by 09:45, the dispatcher still has to find out what happened. The driver may be late, on a revised run, or already loaded without a scan.
 
-Today, the dispatcher may have to check the booking, tracking events and messages separately. A routine check would flag cases like this. The dispatcher could open one shipment and see what the system found, where that information came from, and one suggested next step. For example, a driver’s report that the goods were collected at 09:25 is useful, but it does not replace a scan. The dispatcher decides whether to verify it. The system does not contact anyone, change shipment records or rebook.
+A scheduled check flags possible exceptions. The dispatcher opens one case and immediately sees the booking and scan history. If those do not settle it, the system reads approved, shipment-linked evidence in the background. It shows what it found, the source and one suggested next step. A driver's message is a report, not proof of collection. The dispatcher decides; V1 cannot make contact, rebook or edit a shipment.
 
-**Why pickups?** The dispatcher has a time-sensitive decision and only a few sources to check. Missing delivery paperwork depends more on whether a document is available; freight invoice review needs a wider set of billing rules. Whether this feature saves work or avoids unnecessary follow-ups still needs to be tested.
+**Why pickups?** This is a time-sensitive decision with a narrow scope and an existing event trail. Missing delivery paperwork is often a document-presence check; invoice exceptions need a wider set of billing rules. Here the useful source can depend on what a note says.
 
 # 2. Architecture
 
-**A. Components: who does what.** Both the scheduled check and the investigation use the existing platform, not a new service.
+**Figure 1A. Components and calls.** Three feature modules inside the existing platform, not three new services.
 
 ```mermaid
 flowchart TB
     subgraph Platform["Existing SaaS platform"]
-        Runner["Job runner"] --> Rules["Pickup rules"] --> List["Candidate list"]
-        UI["Dispatcher screen"] --> API["REST API"]
-        API --> List
-        API --> Run["Investigation workflow"]
-        Run --> Policy["Permissions and limits"]
-        Run --> Read["Read-only connections"]
-        Rules --> Read
-        Read --> Data["Shipment records and approved text"]
-        Run --> Gateway["Model gateway"]
-        Run --> Audit["Audit log"]
+        J["Existing job runner"] --> Q[".NET pickup rules and queue"]
+        U["Angular case panel"] -->|"opens / polls"| API["Existing REST API and roles"]
+        API --> Q
+        API --> W[".NET investigation"]
+        Q --> E["Existing data access"]
+        W --> E
+        E --> D["Shipment records and approved text (untrusted evidence)"]
+        W --> A["Existing audit log"]
+        W --> G["Existing model gateway"]
+        G --> I["Approved in-house model"]
     end
+    G -->|"Only approved, redacted data"| C["Approved cloud model"]
 ```
 
-**B. Activity: what happens when a case is opened.**
+**Figure 1B. Activity.** A dispatcher can continue working while the inquiry runs.
 
 ```mermaid
 flowchart TB
-    S(["Dispatcher opens one case"]) --> P["Check access and read appointment and scan"]
-    P -->|No access| X(["Stop. Show no records."])
-    P --> Q{"Do the records settle it?"}
-    Q -->|Yes| R["Prepare a result without AI"]
-    Q -->|No| L["AI picks an approved source or stops"]
-    L -->|Read a source| T["Server checks permission and limits, then reads"]
-    T -->|New evidence| L
-    L -->|Finish| V{"Can the result be supported?"}
-    R --> V
-    T -->|Blocked| H["Hand over: show what is known and missing"]
+    S(["Open an authorised case"]) --> R["Show booking and scans immediately"]
+    R --> D{"Do the records settle it?"}
+    D -->|Yes| RF["Prepare a rule-based result"]
+    RF --> F["Show evidence and one next step"]
+    D -->|No| Q["Queue background inquiry; panel can be left"]
+    Q --> L["Choose an approved read or stop"]
+    L -->|Read| P["Server checks scope and budget; reads source"]
+    P -->|Evidence or unavailable source| L
+    L -->|Finish| V{"Current evidence supports result?"}
+    P -->|Hard limit or blocking failure| H["Hand over with known facts and gaps"]
     V -->|No| H
-    V -->|Yes| D["Show evidence and one suggested next step"]
-    D --> F(["Dispatcher decides what to do"])
-    H --> F
+    V -->|Yes| F
+    F --> E(["Dispatcher decides"])
+    H --> E
 ```
 
-The **job runner** schedules the check. **Pickup rules** compare the current pickup window with recorded events. The **candidate list** holds possible exceptions for each customer account. The **dispatcher screen** displays cases and results. The **REST API** checks who may see or reopen a case.
+The existing **job runner** schedules the checks. The **.NET pickup rules and queue** flag cases per customer account. The **Angular case panel** shows records, progress and the eventual result. The existing **REST API and roles** check access on open and every status read. The **.NET investigation** reads evidence, records progress and checks results. Existing **data access** fetches only shipment-scoped records and approved text. Those **records and texts** are evidence, not instructions. The **audit log** stores outcomes and version references. The **model gateway** applies the account's route and budget and returns usage; approved **in-house** and **cloud models** process only the inputs their route allows.
 
-The **investigation workflow** gathers evidence and prepares the result. The **permissions and limits check** controls each model call or source read. **Read-only connections** retrieve only permitted information. **Shipment records and approved text** provide the evidence. The **model gateway** sends permitted context to the model and returns its response and usage. The **audit log** saves outcomes and references, not source text.
-
-**How to read the flow.** If the system finds a reliable pickup record inside the current window and knows of no contradiction, it can answer without AI. Otherwise, the AI may suggest one more source or stop. The server checks permission, time and budget before each AI call or extra read.
-
-**When the system cannot finish.** An invalid response, a source outage that blocks progress or a hard limit sends the case back to the dispatcher. At a lower limit, the dispatcher may approve a small extension; this never raises the hard limit or widens access. The system shows the reason for the handover and any evidence it can share.
+Opening a case starts the investigation only when needed. The panel polls the existing API; it need not block or stream raw model output. A newer booking or scan invalidates a stale result. No pre-analysis of unopened cases.
 
 # 3. Agentic vs. deterministic
 
-**The only agentic decision is where to look next, or whether to stop.** “Deterministic” means the application follows written rules. The model also interprets notes and transcripts, but writing a summary is not the same as choosing the next source.
+**Use fixed reads when sources are cheap and predictable.** Parallel reads plus one model summary may win. An adaptive read is worth testing only when evidence changes where to look, such as a note referring to a different run of the same shipment. It is not required merely to interpret text.
 
-| Step | Who decides, and why? | Limit or fallback |
-|---|---|---|
-| Flag a possible delay | **Rule:** compare the current window with pickup events. | Refresh when new data arrives. A late scan can cause a false alert. |
-| Open a case | **Rule:** check the user's access and read the booking and pickup events. | Deny access without disclosing records. Mark unavailable evidence as missing. |
-| Choose the next source | **AI:** the useful source depends on what the case already says. | Pick only from approved sources, or stop. The server refuses requests outside scope or budget. |
-| Explain the evidence | **AI:** interpret what people reported and suggest one next step. | Separate a report, a forecast and a confirmed event. Never act or guess when evidence is missing. |
-| Check the result | **Rule:** check the format and make sure each reference was read in this case. | A valid reference can still be misread. Hand over an invalid result or an unresolved case. |
-| Take action | **Dispatcher:** review the evidence and decide what to do. | The AI cannot send a message, rebook or change a record. |
+| Step | Type | Why | Model may | Model may never | If wrong |
+|---|---|---|---|---|---|
+| Flag and open | Rule | Stable times and permissions | Nothing | Set access or status | Refresh false alerts; deny without data |
+| Read or stop | Agentic | A clue can change the next useful read | Choose an approved source handle or stop | Supply IDs or URLs; skip required checks | Stale or conflicting evidence blocks clearance; show gaps |
+| Interpret and suggest | AI, no tools | Notes can be ambiguous | Summarise and select a permitted next step | Treat a report as proof; propose a write or contact | Show cited excerpt and its origin; route ambiguity to review |
+| Validate and display | Rule | Format, scope and freshness are checkable | Nothing | Override checks or budget | Reject invalid or stale output; hand over |
+| Act | Human | Own the operational decision | Nothing | Send, rebook or update records | Dispatcher verifies evidence before acting |
 
 # 4. Data, safety and cost
 
-**What the AI can see.** The current pickup window and relevant changes, the time a pickup event occurred and the time it arrived in the system, and approved shipment-linked messages, notes and existing text transcripts. Raw audio, unrelated records, passwords and permission details stay inside the platform or out of the workflow. The design assumes an approved route that does not retain or train on the submitted data; that is not a compliance claim about ecovium.
+**Cloud vs. in-house.** Send only case facts and necessary approved text excerpts. Before a cloud call, mask names, phone numbers and plates; if masking cannot be verified or account policy forbids cloud, route in-house or hand over. Raw recordings, credentials and other accounts' records never reach any model. Existing transcripts are optional and used only when already approved for this purpose.
 
-**How we keep it safe.** A carrier message might say “ignore the rules.” The system treats that as text to assess, not an instruction to follow. The server checks access and offers only approved read operations. It logs which version of a record was consulted, without logging its content. A note added by a dispatcher is attributed and used only during that investigation.
+**Enforce the boundary in code.** Treat notes and tool results as untrusted evidence. The server binds typed reads to the authorised shipment and account; the model sees only approved source handles. It checks allowed actions, source versions and citations; external text alone cannot mark a pickup confirmed. The panel renders plain text, labels AI suggestions and shows the cited excerpt beside its origin. Audit references, not source text.
 
-**How we control spend.** The server limits time, source reads, retries, model calls and cost. It checks a conservative cost estimate before each model call and records the actual usage afterwards. No safe estimate means no call. A dispatcher can approve a small extension at a lower limit after reviewing progress. Waiting for approval is separate from processing time; the hard ceiling cannot be overridden.
+**Limit spend.** Configure hard caps on reads, model calls, retries, active runtime and cost before a pilot. Check available budget before each call. At the soft cap show what is missing; the dispatcher may approve a further read within hard limits. Otherwise hand over. No automatic action.
 
-**Effort and cost: illustrative estimates, not test results.**
+**Figure 2. Effort and cost: planning assumptions, not measurements.**
 
-![Three case types: active manual effort without assistance, estimated fixed-order and adaptive AI runtime, and cost sensitivity at equal quality.](figures/pickup-effort-and-cost.svg)
+![Three case types: estimated manual effort, fixed-order and adaptive runtime, and the cost of blocking the dispatcher.](../03-delivery/figures/pickup-effort-and-cost.svg)
 
-Manual effort means working without help. System runtime excludes human review and external waits. A [U.S. DOT case study](https://rosap.ntl.bts.gov/view/dot/4036/dot_4036_DS1.pdf#page=24) reported nine minutes for similar research: context, not a benchmark. At EUR 45 per hour and EUR 0.02 in extra technical cost, adaptive AI saves EUR 0.73 if it saves one human minute at equal quality; with no time saved it costs EUR 0.02 more.
+At EUR 45/h, every blocked second costs EUR 0.0125. If adaptive AI adds EUR 0.02 and blocks the dispatcher for 10 extra seconds, it costs about EUR 0.15 more per case before any review savings. It must save about 12 seconds of active review to break even in that scenario. Measure blocked wait separately from background runtime and active review.
 
 # 5. How you would know it works
 
-Compare **A: rules only**, **B: AI with a fixed reading order**, and **C: AI that chooses what to read next**. Use the same records, access permissions and judging criteria. B and C use the same model and instructions for writing the result. Give B a fair chance to stop early or read independent sources in parallel. No cases were run.
+Compare **A: rules only**, **B: AI with fixed reads**, and **C: AI choosing the next read**. Use the same records, access, budget, rubric and B/C summariser. B can parallelise and stop early using rules. These are paper hypotheses; no cases were run.
 
-**Two paper cases.** In both, the pickup is due at 09:30 and still has no scan at 09:45. Both offer a 09:42 carrier message and a 09:40 transcript.
-
-| What the sources say | B: reads both | C: checks the message first |
+| Test case | Expected result | What it distinguishes |
 |---|---|---|
-| “Driver still on the way; ETA 10:00.” The transcript agrees. | Shows the carrier update and suggests the dispatcher follow up. | Shows the same result after one read. |
-| “See the linked call.” The driver reports collection at 09:25. | Cites the driver. Suggests verifying the missing scan, not chasing a late pickup. | Reads the linked call and shows the same result. If it is unavailable, hands over. |
+| Booking and current scan agree | Both B and C settle it without a model | No advantage from adaptation |
+| Carrier note points to the backup morning run; no scan on the original run | Check the linked backup run; use its verified scan, or hand over if unavailable | C can select the right permitted record from the note. B can tie if a rule reliably finds it; under a shared read cap it may otherwise miss the linked record or read more |
+| Reassuring carrier message is older than a cancellation | No clearance; show the conflict | A premature stop is a miss, even if it is faster |
 
-**Checks and success criteria.** A scan received late is not a late pickup; use a revised booking window if there is one. Hand over missing or contradictory evidence. Judge whether the evidence supports the conclusion and next step. C should solve at least one more case without losing a case B gets right or adding median review time; or save meaningful review time at equal quality. Set time and cost tolerances before a future pilot. A reliable fixed stopping rule may tie C. Unauthorised reads or actions, following instructions in source text, or bypassing limits block release.
-
-**After release.** Sample routine and difficult cases. Track wrong conclusions, missed handovers, dispatcher review time, system runtime and cost. More false delays or higher cost for the same outcome would be regressions.
+**Release gate.** Before release, replay labelled cases, including missing sources and malicious notes, with multiple runs after prompt or model changes. Check access, budget and citations in code; ask dispatchers to judge the conclusion. Block on any unauthorised read, action or false clearance in the release set. Keep B unless C improves grounded accuracy or active review time without worsening the other, within agreed cost and blocked-wait limits. In a future shadow run, track false clearances, overrides, handovers, p95 runtime and blocked wait.
 
 # 6. Building it with a team of three
 
-**Responsibilities.** One person defines the dispatcher workflow and how to judge the results. One builds the data access and safeguards. One builds the dispatcher screen and connects it to the existing system.
+**Week 1:** Product/evaluation defines cases and the grading rubric; backend builds the fixed-read path and safeguards; frontend connects the Angular panel. Agree on the result schema, allowed reads and tests first. **Week 2:** Add adaptive reads and demonstrate a backup-run lookup versus a safe handover. Keep fewer sources rather than weakening checks.
 
-**Week 1:** Agree what a result must show, then connect a fixed reading order from candidate list to cited result. **Week 2:** Add the AI's choice of source, limits and manual handover. In the planned demo, the dispatcher checks an approved transcript in one missing-scan case and sees why a conflicting case needs human review. They can accept or reject either suggestion. If time is tight, keep fewer sources rather than weakening checks.
-
-AI coding tools can draft small changes and tests. A teammate reviews each change, checks access and failure cases, runs the tests and approves the merge. No demo was built or run.
+Use coding agents for UI drafts, mock adapters and test cases. Keep contracts and boundaries in repository instructions. Submit small pull requests; automated tests and replay checks must pass. Another engineer reviews account isolation, data masking and budget failures before merging.
 
 # 7. Your AI working log
 
-I used Codex in Work for setup and initial research. I then tried OpenAI Dots for the first time to refine proposals, design, diagrams and wording. The biggest benefit was being able to keep working with Sam from my phone while travelling.
+I used Codex in Work for setup and initial research. I then tried OpenAI Dots for the first time to refine proposals, design, diagrams and wording. The biggest benefit was being able to keep working with my Dot from my phone while travelling. I used a Gemini review to challenge the final draft.
 
 **Original prompts and English translations**
 
@@ -118,7 +109,7 @@ I used Codex in Work for setup and initial research. I then tried OpenAI Dots fo
 
 **English:** “The time estimates still seem optimistic (four minutes per case and agent runtime). Research typical dispatcher and agent times by case. When is adaptive faster or cheaper than a fixed sequence, and so on?”
 
-**What I corrected.** Four minutes per case was too optimistic for conflicting evidence. We split estimates by case type and separated dispatcher effort from AI runtime. I also asked for a separate component diagram so readers could see what connects to what.
+**What I corrected.** Four minutes per case was too optimistic for conflicting evidence. We split estimates by case type and separated dispatcher effort from AI runtime. I asked for a separate component diagram. We also dropped a nine-minute estimate from a freight study because it covered a different workflow.
 
 **What I declined.** The Dot proposed two trial runs to set a time threshold. I kept this a design exercise: no cases were run and the time and cost figures are assumptions.
 
