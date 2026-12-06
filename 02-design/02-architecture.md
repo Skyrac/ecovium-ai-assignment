@@ -6,34 +6,18 @@
 
 ```mermaid
 flowchart TB
-    D["Dispatcher"]
-    subgraph Platform["Existing SaaS platform • proposed features are in-process components"]
-        UI["«component» Angular dispatcher UI"]
-        API["«component» REST API"]
-        RUN["«component» Existing job runner"]
-        JOB["«component» Pickup candidate detection"]
-        LIST["«view» Tenant-scoped candidate list"]
-        ORCH["«component» .NET investigation workflow<br/>Run state · model loop · result validation"]
-        POLICY["«component» Server policy<br/>Scope · allow-list · limits"]
-        AD["«component» Scoped read-only adapters"]
-        DATA[("Shipment data and approved linked text")]
-        GATE["«component» Existing model gateway"]
-        AUD["«interface» Existing audit / telemetry"]
+    subgraph Platform["Existing SaaS platform"]
+        Runner["Job runner"] --> Rules["Pickup rules"] --> List["Candidate list"]
+        UI["Dispatcher screen"] --> API["REST API"]
+        API --> List
+        API --> Run["Investigation workflow"]
+        Run --> Policy["Permissions and limits"]
+        Run --> Read["Read-only connections"]
+        Rules --> Read
+        Read --> Data["Shipment records and approved text"]
+        Run --> Gateway["Model gateway"]
+        Run --> Audit["Audit log"]
     end
-    D -->|Select case, review, approve if eligible| UI
-    UI -->|List, start, progress, approve extension| API
-    API -->|List permitted candidates| LIST
-    API -->|Trusted context and shipment ID| ORCH
-    RUN -->|Schedule| JOB
-    JOB -->|Refresh possible exceptions| LIST
-    JOB -->|Tenant job: appointment and events| AD
-    ORCH -->|Authorize and check limits| POLICY
-    ORCH -->|Request allow-listed reads| AD
-    AD -->|Recheck trusted scope| POLICY
-    AD -->|Read| DATA
-    ORCH -->|Filtered evidence and tool definitions| GATE
-    GATE -.->|Lookup proposal, result and usage| ORCH
-    ORCH -->|Outcome, usage and safe references| AUD
 ```
 
 **A. Component view.** The Angular UI starts one case and shows progress. The REST API binds and rechecks the user and shipment. The job runner schedules detection. Detection reads only appointment and events under a tenant-bound job identity. The candidate view holds possible exceptions. The workflow owns the run and result checks. Server policy gates every call. Read-only adapters fetch scoped evidence. The data sources supply shipment records and approved text. The model gateway returns proposals or a draft plus usage, never direct tenant access. Audit receives outcomes and safe references.
@@ -42,30 +26,20 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    I((●)) --> U["Dispatcher selects one candidate"]
-    U --> Q{"Authorised for shipment?"}
-    Q -->|No| R(["Deny without disclosing data"])
-    Q -->|Yes| P["Read primary appointment and events"]
-    P --> C{"Primary evidence sufficient?"}
-    C -->|Yes| V
-    C -->|No| G
-    G{"Server preflight for next call<br/>Scope, allow-list, budget and time"}
-    G -->|Eligible soft limit| E{"Dispatcher approves extension?"}
-    E -->|Yes, within hard cap| G
-    E -->|No or expired| H
-    G -->|Denied, hard cap or unknown cost bound| H
-    G -->|Model call allowed| M["Model proposes lookup or finish"]
-    M -->|Lookup proposed| G
-    M -->|Finish proposed| V{"Result valid and evidence adequate?"}
-    M -->|Invalid output or unavailable| H
-    G -->|Source read allowed| T["Read source; retries count"]
-    T -->|Progress possible| G
-    T -->|Blocked| H
-    V -->|Yes| S["Show cited evidence and one recommendation"]
-    V -->|No| H["Manual handoff: reason and available evidence"]
-    S --> D["Dispatcher decides and acts"]
-    H --> D
-    D --> F((◉))
+    S(["Dispatcher opens one case"]) --> P["Check access and read appointment and scan"]
+    P -->|No access| X(["Stop. Show no records."])
+    P --> Q{"Do the records settle it?"}
+    Q -->|Yes| R["Prepare a result without AI"]
+    Q -->|No| L["AI picks an approved source or stops"]
+    L -->|Read a source| T["Server checks permission and limits, then reads"]
+    T -->|New evidence| L
+    L -->|Finish| V{"Can the result be supported?"}
+    R --> V
+    T -->|Blocked| H["Hand over: show what is known and missing"]
+    V -->|No| H
+    V -->|Yes| D["Show evidence and one suggested next step"]
+    D --> F(["Dispatcher decides what to do"])
+    H --> F
 ```
 
 **B. Activity view.** The server checks authorisation and reads primary evidence first. The model can only propose `lookup(sourceKey)` or `finish(draft)`; the server supplies case identity. Both model turns and optional reads pass the same preflight. A dispatcher may approve an eligible extension below the hard cap. Denied scope, a blocked source, an invalid result or an exhausted hard cap leads to denial or handoff. Only the dispatcher acts.
