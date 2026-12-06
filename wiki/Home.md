@@ -108,23 +108,23 @@ AI coding tools can draft small changes and tests. A teammate reviews each chang
 
 # 7. Your AI working log
 
-ChatGPT helped explore features and check the brief. I chose the comparison in Codex in Work. Sam, the Dot assistant, helped draft the evaluation and cost estimates; I challenged the numbers and set the limits.
+I used Codex in Work for setup and initial research. To see what OpenAI Dots could do, I tried it for the first time on this assignment. My Dot, Sam, helped me refine proposals, design, diagrams and wording. The biggest benefit was being able to keep working and making decisions from my phone while travelling.
 
 **Original prompts and English translations**
 
 > Variante 2
 
-**English:** “Option 2.” I chose to add fixed-order AI to separate the value of reading choices from the value of summarising.
+**English:** “Option 2.” I added fixed-order AI to isolate the value of choosing sources.
 
-> Die Zeitannahmen wirken noch sehr optimistisch (4 Minuten pro Fall und runtime der Agents.) Recherchiere wie lange ein dispatcher in der Regel für so einen falls benötigt und wie lange ein Agent in den jeweiligen Fällen bräuchte. In welchen Fällen ist adaptiv schneller/günstiger als feste Reihenfolge usw 
+> Der Agent soll außerdem unstrukturierte Daten (Gesprächsnotizen, Transkripte usw.) lesen und verstehen können um auf ein Ergebnis zu kommen. Dokumentiert soll außerdem werden, dass nächste Schritte in der Entwicklung sein können dem Agent einen eigenmächtigen Handlungsspielraum zu geben (z. B. aktive Nachfrage bei Personen/Systemen etc. wo eventuell Daten fehlen usw.)
 
-**English:** “The estimates still seem optimistic (four minutes per case and agent runtime). Research typical dispatcher time and agent time for each case. When is adaptive retrieval faster or cheaper than a fixed sequence, and so on?” This led to case-by-case assumptions.
+**English:** “The agent should also read and understand unstructured data (call notes, transcripts, etc.) to reach a conclusion. Document that a later version could give it some autonomy, for example to ask people or systems for missing information.” V1 reads approved notes; it cannot ask for missing data.
 
 > Die Fälle sollen nur als Test dienen, nicht aktiv ausgeführt werden. Wir treffen Annahmen wie lange ein Disponent benötigt und wie lange der Agent brauchen würde inkl. Kosten für beide Vorgänge usw.
 
-**English:** “Use the cases as test specifications only; do not run them. We will assume how long the dispatcher and agent take and what each costs, and so on.” I rejected trial runs and a measured threshold for this exercise.
+**English:** “Use the cases as test specifications only; do not run them. We will make assumptions about how long the dispatcher and agent each take and what each costs.” I rejected the Dot’s proposed trial runs and measured threshold.
 
-**What the AI got wrong.** The first analysis said a prototype brought no benefit under the brief. The brief actually says extra time earns no extra credit and code is optional.
+**What the AI got wrong.** The first analysis said a prototype brought no benefit. The brief says extra time earns no extra credit, and code is optional.
 
 # 8. What you left out
 

@@ -1,6 +1,6 @@
 # AI-Arbeitsprotokoll – Primärquelle
 
-Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; unklare Zeitpunkte, persönliche Ablehnungen und tatsächlicher Zeitverbrauch nicht erfinden. Eine Zusammenfassung für Kapitel 7 entsteht später aus diesem Log.
+Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; unklare Zeitpunkte, persönliche Ablehnungen und tatsächlicher Zeitverbrauch nicht erfinden. Die englische Zusammenfassung steht in [Kapitel 7](../02-design/07-your-ai-working-log.md).
 
 ## 001 – Erste Analyse (04.12.2026 laut Gesprächskontext)
 - Tool: ChatGPT. Zweck: Analyse des Assignments und Ablaufplan.
@@ -375,3 +375,13 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 - **Selection:** the release summary in [section 7](../02-design/07-your-ai-working-log.md) replaces the generic request to summarise with a verified Work reply choosing the three-way comparison, the Dot instruction challenging the economics, and the Dot instruction keeping the cases theoretical. Original German is unchanged; English translations are labelled.
 - **Candidate judgment:** Fabian selected “Vorteil bei einem, kein Nachteil beim anderen” in the Dot chat (“An advantage on one measure, no disadvantage on the other”). The two measures were grounded decision quality and active review/rework; safety and acceptable cost remained separate conditions. The matched pair makes explicit when fixed order can tie.
 - **Errors, evidence and response:** the first ChatGPT analysis made the prototype claim documented in 001; the original brief limits extra credit for time and makes code optional. The Dot proposed two trial runs and deriving a threshold from them; Fabian instructed the Dot not to run the cases. No execution, empirical saving, or fabricated personal rejection is recorded.
+
+## 041 – Work setup, first use of OpenAI Dots, and revised prompt selection (06.12.2026)
+
+- **Work first:** Fabian used Codex in Work to set up the Ecovium project and do the initial research, including product discovery and comparison of feature candidates. Work conversations also record his choice of the fixed-order AI comparison.
+- **Dots to finish:** Fabian then tried OpenAI Dots for the first time to see how it worked on a real assignment. He used his Dot, Sam, to finalise the submission and iterate on proposals, design, diagrams and wording. He particularly valued being able to continue reviewing suggestions and making decisions from his phone while travelling. This is his account of the workflow, not a measured productivity claim.
+- **Prompt selection:** The timing prompt in entry 040 remains part of the project history. The submission now uses the following Dot prompt instead because it shows a concrete product decision: interpret existing approved notes in v1, while deferring active requests for missing facts. No autonomous contact, record changes or new transcription were added to v1.
+
+> Der Agent soll außerdem unstrukturierte Daten (Gesprächsnotizen, Transkripte usw.) lesen und verstehen können um auf ein Ergebnis zu kommen. Dokumentiert soll außerdem werden, dass nächste Schritte in der Entwicklung sein können dem Agent einen eigenmächtigen Handlungsspielraum zu geben (z. B. aktive Nachfrage bei Personen/Systemen etc. wo eventuell Daten fehlen usw.)
+
+**English:** “The agent should also read and understand unstructured data (call notes, transcripts, etc.) to reach a conclusion. Document that a later version could give it some autonomy, for example to ask people or systems for missing information.” I kept reading approved notes in scope for v1 and left active requests for a later version.
