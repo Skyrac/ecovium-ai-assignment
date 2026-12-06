@@ -37,3 +37,5 @@
 ## Ready for follow-up questions
 
 Explain the tenant route, typed read-only handles, validated citations and why approved transcripts are optional. For a model change, explain paired replay, the hard release gate, shadow rollout and falling back to B. See the [five-point closeout](review-follow-through.md).
+
+**Quantitative proposal:** 50 labelled anonymised or synthetic cases plus separate safety cases, three replays, at least 98% of citations substantively supporting claims, at least 95% consistency across repeated dispositions, zero unauthorised operations or false clearances, and p95 at most two seconds to show booking and scans. Confirm before a pilot; those are not measured results or hard service caps.

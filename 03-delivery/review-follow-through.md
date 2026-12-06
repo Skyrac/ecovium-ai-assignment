@@ -32,3 +32,11 @@ Chapter 3 separates flagging, opening and reading basic records, choosing a sour
 - Documented real AI contributions and correction, a rejected trial-run proposal, and the reason for deferring automatic contact, broad search and a global index. No new results were fabricated.
 
 See [review preparation](review-preparation.md) for the corresponding walkthrough.
+
+## Additional feedback closeout
+
+- The newer six-column table already covers the required dimensions. It now distinguishes poor source choice from early stopping and makes the human and server fallbacks explicit.
+- Fixed parallel reads remain the default comparator for cheap, known sources. The case for adaptive reads is selective access to the relevant linked record, not faster model runtime by default. Carrier rate limits are an example of a possible constraint, not an assumed integration or measured fact.
+- The gateway owns model routing, platform token budgets and model-call logs; the feature applies case scope and case limits and records evidence versions in the existing audit log.
+- The 50 labelled cases and three replays are a proposed starting design. Citation accuracy means evidence actually supports the claim, not just that the ID exists. Consistency means the same supported disposition across repeats; it does not imply correctness. The two-second p95 target is for the initial useful view, not AI completion. The example numbers are hypotheses, not live settings or results.
+- The team workflow separates small agent contributions from engineer-owned safety controls; contracts and acceptance tests precede changes, CI gates include replay, and a teammate reviews failure paths before merge.
