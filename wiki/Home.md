@@ -112,19 +112,15 @@ I used Codex in Work for setup and initial research. To see what OpenAI Dots cou
 
 **Original prompts and English translations**
 
-> Variante 2
-
-**English:** “Option 2.” I added fixed-order AI to isolate the value of choosing sources.
-
 > Der Agent soll außerdem unstrukturierte Daten (Gesprächsnotizen, Transkripte usw.) lesen und verstehen können um auf ein Ergebnis zu kommen. Dokumentiert soll außerdem werden, dass nächste Schritte in der Entwicklung sein können dem Agent einen eigenmächtigen Handlungsspielraum zu geben (z. B. aktive Nachfrage bei Personen/Systemen etc. wo eventuell Daten fehlen usw.)
 
 **English:** “The agent should also read and understand unstructured data (call notes, transcripts, etc.) to reach a conclusion. Document that a later version could give it some autonomy, for example to ask people or systems for missing information.” V1 reads approved notes; it cannot ask for missing data.
 
-> Die Fälle sollen nur als Test dienen, nicht aktiv ausgeführt werden. Wir treffen Annahmen wie lange ein Disponent benötigt und wie lange der Agent brauchen würde inkl. Kosten für beide Vorgänge usw.
+> Die Zeitannahmen wirken noch sehr optimistisch (4 Minuten pro Fall und runtime der Agents.) Recherchiere wie lange ein dispatcher in der Regel für so einen falls benötigt und wie lange ein Agent in den jeweiligen Fällen bräuchte. In welchen Fällen ist adaptiv schneller/günstiger als feste Reihenfolge usw
 
-**English:** “Use the cases as test specifications only; do not run them. We will make assumptions about how long the dispatcher and agent each take and what each costs.” I rejected the Dot’s proposed trial runs and measured threshold.
+**English:** “The time assumptions still seem very optimistic (four minutes per case and the agents’ runtime). Research how long a dispatcher usually takes on a case like this and how long an agent would need in each case. When is an adaptive approach faster or cheaper than a fixed sequence, and so on?” This led to separate estimates by case type and showed when a fixed sequence could be faster or cheaper.
 
-**What the AI got wrong.** The first analysis said a prototype brought no benefit. The brief says extra time earns no extra credit, and code is optional.
+**What the AI got wrong.** The first analysis said a prototype brought no benefit. The brief says extra time earns no extra credit, and code is optional. I also rejected the Dot’s proposed trial runs and kept the evaluation on paper.
 
 # 8. What you left out
 
