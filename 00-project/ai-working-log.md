@@ -393,3 +393,10 @@ Fabian selected two prompts for the submission: the scope decision about notes a
 > Die Zeitannahmen wirken noch sehr optimistisch (4 Minuten pro Fall und runtime der Agents.) Recherchiere wie lange ein dispatcher in der Regel für so einen falls benötigt und wie lange ein Agent in den jeweiligen Fällen bräuchte. In welchen Fällen ist adaptiv schneller/günstiger als feste Reihenfolge usw
 
 **English:** “The time assumptions still seem very optimistic (four minutes per case and the agents’ runtime). Research how long a dispatcher usually takes on a case like this and how long an agent would need in each case. When is an adaptive approach faster or cheaper than a fixed sequence, and so on?” This led to separate estimates by case type and showed when a fixed sequence could be faster or cheaper.
+
+## 043 – Corrections and rejected work in the submission (06.12.2026)
+
+- **Timing (039–040):** Fabian challenged the four-minute case estimate and the agent runtime assumptions. The revised cost section separates manual effort from system runtime and uses case-specific ranges, labelled as estimates rather than measurements.
+- **Architecture (038):** Fabian found the design too vague and asked for a component view alongside the activity diagram. He later found the PDF activity diagram too cluttered and asked for descriptions that would also make sense to nontechnical stakeholders without the project background. The final document keeps two diagram views and uses simpler wording.
+- **Trial runs (032):** The Dot proposed two trial runs and a time threshold. Fabian instructed the Dot not to run the cases. The revised plan describes test cases and assumptions only; no pilot or benchmark took place.
+- Chapter 7 now uses these decisions instead of leading with the narrower prototype correction, which remains in entry 001. The two selected prompts in 042 are unchanged.

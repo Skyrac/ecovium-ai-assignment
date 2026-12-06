@@ -106,7 +106,7 @@ AI coding tools can draft small changes and tests. A teammate reviews each chang
 
 # 7. Your AI working log
 
-I used Codex in Work for setup and initial research. To see what OpenAI Dots could do, I tried it for the first time on this assignment. My Dot, Sam, helped me refine proposals, design, diagrams and wording. The biggest benefit was being able to keep working and making decisions from my phone while travelling.
+I used Codex in Work for setup and initial research. I then tried OpenAI Dots for the first time to refine proposals, design, diagrams and wording. The biggest benefit was being able to keep working with Sam from my phone while travelling.
 
 **Original prompts and English translations**
 
@@ -116,9 +116,11 @@ I used Codex in Work for setup and initial research. To see what OpenAI Dots cou
 
 > Die Zeitannahmen wirken noch sehr optimistisch (4 Minuten pro Fall und runtime der Agents.) Recherchiere wie lange ein dispatcher in der Regel für so einen falls benötigt und wie lange ein Agent in den jeweiligen Fällen bräuchte. In welchen Fällen ist adaptiv schneller/günstiger als feste Reihenfolge usw
 
-**English:** “The time assumptions still seem very optimistic (four minutes per case and the agents’ runtime). Research how long a dispatcher usually takes on a case like this and how long an agent would need in each case. When is an adaptive approach faster or cheaper than a fixed sequence, and so on?” This led to separate estimates by case type and showed when a fixed sequence could be faster or cheaper.
+**English:** “The time estimates still seem optimistic (four minutes per case and agent runtime). Research typical dispatcher and agent times by case. When is adaptive faster or cheaper than a fixed sequence, and so on?”
 
-**What the AI got wrong.** The first analysis said a prototype brought no benefit. The brief says extra time earns no extra credit, and code is optional. I also rejected the Dot’s proposed trial runs and kept the evaluation on paper.
+**What I corrected.** Four minutes per case was too optimistic for conflicting evidence. We split estimates by case type and separated dispatcher effort from AI runtime. I also asked for a separate component diagram so readers could see what connects to what.
+
+**What I declined.** The Dot proposed two trial runs to set a time threshold. I kept this a design exercise: no cases were run and the time and cost figures are assumptions.
 
 # 8. What you left out
 
