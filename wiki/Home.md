@@ -59,19 +59,20 @@ Opening a case starts the investigation only when needed. The panel polls the ex
 
 | Step | Type | Why | Model may | Model may never | If wrong |
 |---|---|---|---|---|---|
-| Flag and open | Rule | Stable times and permissions | Nothing | Set access or status | Refresh false alerts; deny without data |
+| Flag case | Rule | Compare window and events | Nothing | Change status | Refresh when records change |
+| Open and read basics | Rule | Access and scope need exact checks | Nothing | Grant access or widen scope | Deny without revealing records |
 | Read or stop | Agentic | A clue can change the next useful read | Choose an approved source handle or stop | Supply IDs or URLs; skip required checks | Stale or conflicting evidence blocks clearance; show gaps |
 | Interpret and suggest | AI, no tools | Notes can be ambiguous | Summarise and select a permitted next step | Treat a report as proof; propose a write or contact | Show cited excerpt and its origin; route ambiguity to review |
 | Validate and display | Rule | Format, scope and freshness are checkable | Nothing | Override checks or budget | Reject invalid or stale output; hand over |
-| Act | Human | Own the operational decision | Nothing | Send, rebook or update records | Dispatcher verifies evidence before acting |
+| Extend or act | Human | Own the exception and decision | Nothing | Raise a hard limit; send, rebook or update | Hand over if more reads cannot be authorised |
 
 # 4. Data, safety and cost
 
-**Cloud vs. in-house.** Send only case facts and necessary approved text excerpts. Before a cloud call, mask names, phone numbers and plates; if masking cannot be verified or account policy forbids cloud, route in-house or hand over. Raw recordings, credentials and other accounts' records never reach any model. Existing transcripts are optional and used only when already approved for this purpose.
+**Cloud vs. in-house.** Send only case facts and necessary approved text excerpts. Before a cloud call, mask names, phone numbers and plates; if masking cannot be verified or account policy forbids cloud, use an approved in-house route or hand over. Approved model routes must not retain or train on case data. Raw recordings, credentials and other accounts' records never reach any model. Transcripts are optional: use only existing excerpts approved for this purpose. No recording or transcription in V1.
 
-**Enforce the boundary in code.** Treat notes and tool results as untrusted evidence. The server binds typed reads to the authorised shipment and account; the model sees only approved source handles. It checks allowed actions, source versions and citations; external text alone cannot mark a pickup confirmed. The panel renders plain text, labels AI suggestions and shows the cited excerpt beside its origin. Audit references, not source text.
+**Enforce the boundary in code.** Treat notes and tool results as untrusted evidence. The server binds typed reads to the authorised shipment and account; the model sees only approved source handles. A strict result schema limits next steps; server checks reject unsupported citation IDs or stale records. External text alone cannot mark a pickup confirmed. The panel renders plain text, labels AI suggestions and shows the cited excerpt beside its origin. Audit references, not source text.
 
-**Limit spend.** Configure hard caps on reads, model calls, retries, active runtime and cost before a pilot. Check available budget before each call. At the soft cap show what is missing; the dispatcher may approve a further read within hard limits. Otherwise hand over. No automatic action.
+**Limit spend.** Configure hard caps on reads, model calls, retries, active runtime and cost before a pilot. Reserve budget before each call and reconcile usage afterwards. At the soft cap show the missing fact; the dispatcher may approve a specific read within hard limits. Otherwise hand over. No automatic action.
 
 **Figure 2. Effort and cost: planning assumptions, not measurements.**
 
@@ -89,13 +90,13 @@ Compare **A: rules only**, **B: AI with fixed reads**, and **C: AI choosing the 
 | Carrier note points to the backup morning run; no scan on the original run | Check the linked backup run; use its verified scan, or hand over if unavailable | C can select the right permitted record from the note. B can tie if a rule reliably finds it; under a shared read cap it may otherwise miss the linked record or read more |
 | Reassuring carrier message is older than a cancellation | No clearance; show the conflict | A premature stop is a miss, even if it is faster |
 
-**Release gate.** Before release, replay labelled cases, including missing sources and malicious notes, with multiple runs after prompt or model changes. Check access, budget and citations in code; ask dispatchers to judge the conclusion. Block on any unauthorised read, action or false clearance in the release set. Keep B unless C improves grounded accuracy or active review time without worsening the other, within agreed cost and blocked-wait limits. In a future shadow run, track false clearances, overrides, handovers, p95 runtime and blocked wait.
+**Release gate.** Before release, replay labelled cases, including missing sources and malicious notes, with multiple runs after prompt or model changes. Check access, budget and citations in code; ask dispatchers to judge the conclusion. Block on any unauthorised read, action or false clearance in the release set. Keep B unless C improves grounded accuracy or active review time without worsening the other, within agreed cost and blocked-wait limits. Before rollout, compare both routes in shadow mode without showing results to dispatchers. After rollout, track audited false clearances, overrides, handovers, p95 runtime and blocked wait. On regression, disable C and use B only if it still passes the safety gate; otherwise use manual review.
 
 # 6. Building it with a team of three
 
 **Week 1:** Product/evaluation defines cases and the grading rubric; backend builds the fixed-read path and safeguards; frontend connects the Angular panel. Agree on the result schema, allowed reads and tests first. **Week 2:** Add adaptive reads and demonstrate a backup-run lookup versus a safe handover. Keep fewer sources rather than weakening checks.
 
-Use coding agents for UI drafts, mock adapters and test cases. Keep contracts and boundaries in repository instructions. Submit small pull requests; automated tests and replay checks must pass. Another engineer reviews account isolation, data masking and budget failures before merging.
+Use coding agents for UI drafts, mock adapters and test cases. Put contracts and boundaries in AGENTS.md. Keep small pull requests tied to acceptance tests. Require CI and replay checks; a teammate reviews account isolation, data masking and budget failures before merging.
 
 # 7. Your AI working log
 
@@ -117,6 +118,6 @@ I used Codex in Work for setup and initial research. I then tried OpenAI Dots fo
 
 # 8. What you left out
 
-- **Prove value first.** Test whether the pickup idea helps enough to justify its cost. More services, agents and exception types can wait.
+- **Prove value first.** Test whether the pickup idea helps enough to justify its cost. New services, agents, a global search index and other exception types can wait.
 - **Keep the first test read-only.** Use approved records and existing text. New recordings or transcripts, broad search, rebooking and automatic updates add risk without testing the core idea.
 - **Document now, design later.** Try one more approved source for a recurring gap, then targeted requests with dispatcher approval if needed. Revisit autonomy only if the expected benefit justifies the cost and safeguards.
