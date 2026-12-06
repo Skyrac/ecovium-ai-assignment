@@ -367,3 +367,11 @@ Nur tatsächliche Einsätze und Entscheidungen erfassen. Wortlaut unverändert; 
 ## 039 – Zeit- und Kostenvergleich nach Falltypen (05.12.2026)
 - Tool: ChatGPT/Dot (Sam). Der Nutzer hinterfragte die optimistischen Zeitannahmen und beauftragte die Recherche. Veröffentlichte Analogfälle, technisch bedingte Wartezeiten und modellierte Spannen wurden getrennt; die Darstellung in drei Fällen wurde bestätigt.
 - Die Abgabegrafik unterscheidet manuelle Referenzzeit, Systemlaufzeit und Kostensensitivität. Keine Testfälle ausgeführt, keine Produktionswerte oder Einsparungen als gemessen dargestellt.
+
+## 040 – Reviewer-facing prompt selection and corrections (06.12.2026)
+
+- **Sources checked:** the original analysis conversation, the Ecovium Work conversation “Evaluation entwerfen,” the relevant Dot messages, and the assignment PDF. This public log omits private conversation URLs.
+- **Feature signal:** the Dot instruction to interpret existing conversation notes and transcripts distinguished read-only v1 from a future, bounded request for missing evidence. The first release did not gain authority to contact anyone or change shipment records.
+- **Selection:** the release summary in [section 7](../02-design/07-your-ai-working-log.md) replaces the generic request to summarise with a verified Work reply choosing the three-way comparison, the Dot instruction challenging the economics, and the Dot instruction keeping the cases theoretical. Original German is unchanged; English translations are labelled.
+- **Candidate judgment:** Fabian selected “Vorteil bei einem, kein Nachteil beim anderen” in the Dot chat (“An advantage on one measure, no disadvantage on the other”). The two measures were grounded decision quality and active review/rework; safety and acceptable cost remained separate conditions. The matched pair makes explicit when fixed order can tie.
+- **Errors, evidence and response:** the first ChatGPT analysis made the prototype claim documented in 001; the original brief limits extra credit for time and makes code optional. The Dot proposed two trial runs and deriving a threshold from them; Fabian instructed the Dot not to run the cases. No execution, empirical saving, or fabricated personal rejection is recorded.

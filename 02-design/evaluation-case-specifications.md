@@ -28,6 +28,15 @@ E01–E02 ask whether source choice responds to useful freshness cues. If simple
 
 A future review compares required evidence, stated uncertainty and the proposed action. A citation alone does not establish that the claim is supported. Track critical errors separately so they cannot disappear in aggregate quality. No release thresholds or empirical results are asserted.
 
-### Content-controlled comparison
+## Content-controlled comparison
 
-Use the same frozen source availability, types and timestamps in two versions of an optional-source case. In one, the latest carrier message is sufficient to support a next step. In the other, the message explicitly refers to an approved call transcript with the relevant claim. Give fixed-order AI fair stopping and a declared retrieval policy; compare adjudicated grounding, unnecessary reads, active review time and cost. The added variant is a paper specification only.
+**Matched pair (E01/E02 variant, on paper).** Both cases: 09:30 deadline, no scan at 09:45, same source permissions and timestamps (carrier 09:42, transcript 09:40).
+
+| Carrier text and transcript | B: batch both eligible reads | C: read carrier first |
+|---|---|---|
+| Carrier: “Driver still en route; ETA 10:00.” The transcript only corroborates. | Cite carrier, advise dispatcher follow-up; no fact to reconstruct. | Same output after one read; no transcript needed. |
+| Carrier: “See the linked call for confirmation.” Driver in transcript: “Picked up at 09:25.” | Cite driver report, not a scan; suggest verifying the missing event rather than chasing a late pickup. | Follow the reference and show the same result. If the transcript is unavailable, state what is missing and hand off. |
+
+Neither path assumes a human saving. Count any source search or clarification the dispatcher must do; a fixed policy with an equally reliable early stop may tie C.
+
+This is an unexecuted variant of two existing fixtures, not two additional scored cases. "Batch both" is a fixed-order reference policy for inconclusive primary evidence. Also evaluate a predeclared early-stop rule and, where allowed, a parallel batch with the same source scope and model. Report both the evidence available to the reviewer and any manual clarification needed. The paired paper cases show an opportunity to avoid reads, not proof of speed, labour savings or lift in production.

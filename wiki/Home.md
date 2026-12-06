@@ -2,7 +2,7 @@
 
 # 1. The feature
 
-A deterministic job flags potentially late pickups. For one selected shipment, the agent combines structured records with approved notes or existing transcripts to distinguish a real delay from a late scan, a reschedule or missing evidence. It cites sources and proposes one next step; the dispatcher decides. Less searching and fewer unnecessary escalations are hypotheses, not validated findings.
+A deterministic job flags potentially late pickups. For one selected shipment, the agent combines structured records with approved notes or existing transcripts to distinguish a real delay from a late scan, a reschedule or missing evidence. It cites sources and proposes one next step; the dispatcher decides. Today, the dispatcher may cross-check appointment, tracking and carrier updates by hand. Less searching and fewer false escalations are hypotheses.
 
 We chose pickups over missing proof of delivery (document availability) and freight invoice review (billing rules): one time-sensitive decision, a small source set and a credible fixed-order baseline.
 
@@ -72,7 +72,7 @@ flowchart TB
     D --> F((◉))
 ```
 
-**B. Activity view.** The server checks authorisation and reads primary evidence first. The model can only propose `lookup(sourceKey)` or `finish(draft)`; the server supplies case identity. Both model turns and optional reads pass the same preflight. A dispatcher may approve an eligible extension below the hard cap. Denied scope, a blocked source, an invalid result or an exhausted hard cap leads to denial or handoff. Only the dispatcher acts.
+**B. Activity view.** The server checks authorisation and reads primary evidence first. A reliable pickup event within the current window with no known contradiction ends the case without a model. The model can only propose `lookup(sourceKey)` or `finish(draft)`; the server supplies case identity. Both model turns and optional reads pass the same preflight. A dispatcher may approve an eligible extension below the hard cap. Denied scope, a blocked source, an invalid result or an exhausted hard cap leads to denial or handoff. Only the dispatcher acts.
 
 # 3. Agentic vs. deterministic
 
@@ -97,19 +97,24 @@ Treat source text as evidence, not instructions. The server authorises each scop
 
 ![Three case types: active manual effort without assistance, estimated fixed-order and adaptive AI runtime, and cost sensitivity at equal quality.](https://raw.githubusercontent.com/Skyrac/ecovium-ai-assignment/main/03-delivery/figures/pickup-effort-and-cost.svg)
 
-Manual ranges are assumptions, not benchmarks; a [U.S. DOT case study](https://rosap.ntl.bts.gov/view/dot/4036/dot_4036_DS1.pdf#page=24) reported 9 minutes for similar status research. System estimates assume fast internal reads (one adaptive lookup in the linked-note case) and exclude human review and external waits. Adaptive retrieval is faster only if it avoids more blocking time than its extra model calls add. Cost sensitivity assumes EUR 45/h for dispatch labour and EUR 0.02 in extra technical cost; it excludes development and shared overhead.
+Manual ranges are assumptions, not benchmarks; a [U.S. DOT case study](https://rosap.ntl.bts.gov/view/dot/4036/dot_4036_DS1.pdf#page=24) reported 9 minutes for similar status research. System estimates assume fast internal reads and exclude human review and external waits. Adaptive retrieval is not shown to be faster; its case is better evidence or less human rework. Sensitivity uses EUR 45/h for labour and EUR 0.02 in extra technical cost, excluding development and overhead.
 
 # 5. How you would know it works
 
-**Before release.** Compare A (fixed rules), B (fixed-order AI) and C (adaptive AI) on the same frozen inputs, permissions and human review rubric. B and C use the same model and synthesis instructions. Let B stop early or parallelise independent reads. Repeat ambiguous cases to check variability. The eight scenarios below are specifications; none was run.
+Compare A (rules), B (fixed-order AI) and C (adaptive AI) on frozen inputs with the same permissions, blind review rubric, and the same model and synthesis for B/C. Let B stop early under declared rules or parallelise independent reads. Repeat ambiguous cases later. None was run.
 
-- **Structured controls (E03, E06–E08):** A late-arriving scan is not a late pickup; a confirmed pickup overrides an old delay forecast; an authorised reschedule changes the deadline; a completed late pickup should not be chased. **Hypothesis:** rules already suffice; an optional model call adds no value.
-- **Evidence in different sources (E01–E02):** A recent carrier message may establish that the driver is still en route; an approved call transcript may instead report an on-time pickup despite a missing scan. Cite the report, not a nonexistent scan. Also hold source metadata constant to isolate the effect of content. **Hypothesis:** adaptive retrieval helps only if it avoids irrelevant reads or human rework that B could not avoid with its declared rules.
-- **Insufficient evidence (E04–E05):** No confirmation is not proof of failure; conflicting current evidence must remain unresolved. **Hypothesis:** the workflow preserves appropriate uncertainty and hands off rather than creating false confidence.
+**Matched pair (E01/E02 variant, on paper).** Both cases: 09:30 deadline, no scan at 09:45, same source permissions and timestamps (carrier 09:42, transcript 09:40).
 
-**Adoption rule.** Grade whether claims follow from sources, the next action is appropriate and manual referrals occur when needed. Compare B and C on grounded decision quality and active review/rework. C must improve one without worsening the other, with acceptable latency and cost. As separate release gates, require denial of cross-tenant reads, rejection of instructions embedded in text, compliance with hard caps and no autonomous operational actions. If C shows no clear benefit, retain B for comparison and revisit the agentic scope.
+| Carrier text and transcript | B: batch both eligible reads | C: read carrier first |
+|---|---|---|
+| Carrier: “Driver still en route; ETA 10:00.” The transcript only corroborates. | Cite carrier, advise dispatcher follow-up; no fact to reconstruct. | Same output after one read; no transcript needed. |
+| Carrier: “See the linked call for confirmation.” Driver in transcript: “Picked up at 09:25.” | Cite driver report, not a scan; suggest verifying the missing event rather than chasing a late pickup. | Follow the reference and show the same result. If the transcript is unavailable, state what is missing and hand off. |
 
-**After release.** Have dispatchers review a mix of routine and hard cases. Track evidence errors, appropriate referrals, active handling time, system latency and cost per case. Regression examples: more false delays from late scans, fewer appropriate handoffs, or the same quality at higher cost.
+Count any manual search or clarification, not just reads. A fixed policy with a reliable early stop may tie C.
+
+**Other cases and decision rule.** Grade whether claims, uncertainty and next action match the evidence. Controls: late receipt, stale forecast, revised window and completed late pickup. Missing or conflicting evidence requires handoff. Require zero critical failures on scope, embedded source instructions, hard caps and unauthorised actions. On the paper suite, propose a quality win of at least one additional correct case with no loss of a B-correct case and no increase in median active review time; or equivalent grounded quality with a meaningful paired median time saving. Set time, cost and latency tolerances before any future pilot. Otherwise keep B.
+
+**After release.** Sample routine and hard cases; track evidence errors, handoffs, review time, latency and cost. Regressions include false delays, missed handoffs or higher cost without better quality or lower effort.
 
 # 6. Building it with a team of three
 
@@ -117,15 +122,23 @@ One person leads workflow and evaluation, one owns backend and safeguards, and o
 
 # 7. Your AI working log
 
-ChatGPT supported discovery and challenged options. Codex in Work kept the project Markdown, decisions and architecture in sync. The Dot brought the agreed evaluation back into GitHub and used separate workers to draft the case rubric and cost assumptions. Fabian made the scope and decision choices.
+**Tools and decisions.** ChatGPT helped explore features and check the brief. In Codex in Work, I chose how to isolate the value of adaptive retrieval. Sam, the Dot assistant, drafted the rubric and cost model with separate workers; I challenged the estimates and set the limits of the exercise.
 
-**Two verbatim prompts (original German):**
+**Three prompts as entered (German), with English translations:**
 
-> Neben der Auswahl der Quellen sollen auch Handlungsvorschläge abgeleitet werden und eine Zusammenfassung der Erkenntnisse
+> Variante 2
+
+**English:** “Option 2.” In the project chat, I chose to add fixed-order AI to distinguish better retrieval from better synthesis.
+
+> Die Zeitannahmen wirken noch sehr optimistisch (4 Minuten pro Fall und runtime der Agents.) Recherchiere wie lange ein dispatcher in der Regel für so einen falls benötigt und wie lange ein Agent in den jeweiligen Fällen bräuchte. In welchen Fällen ist adaptiv schneller/günstiger als feste Reihenfolge usw 
+
+**English:** “The time assumptions still seem very optimistic (4 minutes per case and agent runtime). Research how long a dispatcher would typically take on this kind of case and how long an agent would take in each scenario. In which cases is adaptive retrieval faster or cheaper than a fixed sequence, and so on?” This replaced the blanket four-minute assumption with case-specific scenarios and a conditional cost comparison.
 
 > Die Fälle sollen nur als Test dienen, nicht aktiv ausgeführt werden. Wir treffen Annahmen wie lange ein Disponent benötigt und wie lange der Agent brauchen würde inkl. Kosten für beide Vorgänge usw.
 
-**Wrong output and response.** The assistant suggested two trial runs and a measured time threshold. Fabian clarified that the cases are paper specifications for this assignment. We rejected the trial runs and the measured threshold, retained the cases as future test criteria and used explicit time and cost assumptions instead. No comparative result was measured.
+**English:** “The cases should only serve as test specifications; do not run them. We will make assumptions about how long a dispatcher and an agent would each take, including the costs of both processes, and so on.” I rejected proposed trial runs and a measured threshold for this exercise. We kept test specifications and labelled assumptions only.
+
+**A factual correction.** The first AI analysis said a complete prototype offered no extra benefit under the brief. I kept the corrected interpretation: the brief says extra time earns no extra credit and code is optional, not that a prototype cannot help. This submission remains a design, not an experiment.
 
 # 8. What you left out
 
