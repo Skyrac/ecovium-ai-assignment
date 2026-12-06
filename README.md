@@ -6,7 +6,7 @@
 
 - [Assignment PDF](03-delivery/Ecovium-AI-Engineer-Technical-Assignment.pdf) – five-page English submission document.
 - [Assignment in Markdown](03-delivery/submission.md) – canonical source for all eight sections.
-- [Wiki-format version](wiki/Home.md) – the complete English result in GitHub-rendered Markdown.
+- [GitHub Wiki](https://github.com/Skyrac/ecovium-ai-assignment/wiki) – the complete English assignment online ([wiki source](wiki/Home.md)).
 - [Review walkthrough](03-delivery/review-preparation.md) – a 15-minute walkthrough and points to defend.
 
 ## Design and evidence
